@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="preview-mode">
+<head>
+<meta charset="UTF-8">
+<title>Bill - SCB593</title>
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  
+  .print-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #1565c0;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .print-toolbar .hint { color: #fff; font-size: 11pt; }
+  .print-btn {
+    padding: 10px 28px;
+    font-size: 13pt;
+    font-weight: bold;
+    background: #fff;
+    color: #1565c0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #f0f4ff; }
+  @media print {
+    .print-toolbar { display: none !important; }
+    .bill-page {
+      width: 100% !important;
+      height: 100% !important;
+      display: flex !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+  @media screen {
+    html.preview-mode, html.preview-mode body {
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      overflow: auto !important;
+      background: #e8e8e8 !important;
+      flex-direction: column !important;
+      padding: 0 !important;
+    }
+    html.preview-mode .bill-page {
+      margin: 8px auto;
+      display: flex;
+      align-items: stretch;
+      padding: 0;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+  }
+
+  html.preview-mode .bill-page {
+    width: 148mm;
+    height: 210mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 148mm;
+    height: 210mm;
+    max-width: 148mm;
+    max-height: 210mm;
+    overflow: hidden;
+    background: transparent;
+  }
+  body {
+    color: #000;
+    font-family: Arial, 'Nirmala UI', sans-serif;
+    font-size: 6.13pt;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .bill-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  body.a4-portrait.a4-band-bottom .bill-page {
+    justify-content: flex-end;
+  }
+  body.a4-portrait.a4-band-top .bill-page {
+    justify-content: flex-start;
+  }
+  body.a5-pdf-one-bottom .bill-page {
+    justify-content: flex-start;
+  }
+  body.a5-pdf-one-top .bill-page {
+    justify-content: flex-start;
+  }
+  .band-a5p-spacer {
+    flex: 0 0 50%;
+    width: 100%;
+    min-height: 0;
+    height: 50%;
+    max-height: 50%;
+  }
+  body.for-pdf-save.a5-pdf-one-bottom .band-a5p-bottom {
+    flex: 0 0 50%;
+    width: 100%;
+    min-height: 0;
+    height: 50%;
+    max-height: 50%;
+    box-sizing: border-box;
+    padding: 2mm 3mm 3.5mm 4.5mm;
+  }
+  body.for-pdf-save.a5-pdf-one-top .band-a5p-top-copy {
+    flex: 0 0 50%;
+    width: 100%;
+    min-height: 0;
+    height: 50%;
+    max-height: 50%;
+    box-sizing: border-box;
+    padding: 2mm 3mm 3.5mm 4.5mm;
+  }
+  body.for-pdf-save.a5-pdf-one-a6 .band-a6-full {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: 2mm 3mm 3.5mm 4.5mm;
+  }
+  body.for-pdf-save.dot-matrix-bill.a5-pdf-one-bottom .band-a5p-bottom,
+  body.for-pdf-save.dot-matrix-bill.a5-pdf-one-top .band-a5p-top-copy,
+  body.for-pdf-save.dot-matrix-bill.a5-pdf-one-a6 .band-a6-full {
+    padding: 2.5mm 2.5mm 4mm 5.5mm;
+  }
+  body.for-pdf-save .copy-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+  body.for-pdf-save .upright-invoice {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    flex: 0 0 auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  body.for-pdf-save.a5-pdf-one-top .band-a5p-top-copy .upright-invoice {
+    transform: rotate(180deg);
+    transform-origin: center center;
+  }
+  /* The copy tag turns with the bill (owner, 18 Oct 2026): it stayed upright and so printed
+     above the turned bill's top edge, upside down to it. */
+  body.for-pdf-save.a5-pdf-one-top .band-a5p-top-copy .copy-tag-frame {
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+  body.a5-pdf-one-a6 .bill-page {
+    justify-content: flex-start;
+  }
+  body.for-pdf-save.a5-pdf-two .bill-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body.for-pdf-save.a5-pdf-two .band-a5p-half {
+    flex: 0 0 50%;
+    width: 100%;
+    height: 50%;
+    max-height: 50%;
+    min-height: 50%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 1.5mm 3mm;
+  }
+  body.for-pdf-save.a5-pdf-two .band-a5p-top-copy {
+    border-bottom: 1pt dashed #000;
+    padding-bottom: 2mm;
+  }
+  body.for-pdf-save.a5-pdf-two .band-a5p-bottom-copy {
+    padding-top: 2mm;
+  }
+  body.for-pdf-save.dot-matrix-bill.a5-pdf-two .band-a5p-half {
+    padding: 2mm 2.5mm 2.5mm 4.5mm;
+  }
+  .band-a6-landscape {
+    flex: 1 1 100%;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .bill-band {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: 0;
+  }
+  .band-a5 {
+    flex: 1 1 auto;
+    height: 100%;
+  }
+  .band-a4 {
+    flex: 0 0 50%;
+    height: 50%;
+    max-height: 50%;
+  }
+  .band-a5p-half {
+    flex: 0 0 50%;
+    height: 50%;
+    max-height: 50%;
+    width: 100%;
+  }
+  body.for-pdf-save .band-a5p-half .copy-shell {
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+  .band-cut-h {
+    flex: 0 0 5mm;
+    width: 100%;
+    min-height: 5mm;
+    height: 5mm;
+    position: relative;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    align-self: stretch;
+  }
+  .band-cut-h::before {
+    content: "";
+    position: absolute;
+    left: 2mm;
+    right: 2mm;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 1pt dashed #000;
+    pointer-events: none;
+  }
+  .band-cut-h::after {
+    content: "CUT HERE";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 0 1.8mm;
+    font-size: 4.75pt;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .band-cut-scissors::after {
+    content: "\2702  CUT HERE  \2702";
+    font-size: 5.62pt;
+    padding: 0 2.2mm;
+  }
+  .upright-invoice {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 134.40mm;
+    height: 92.16mm;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    border: 1.45pt solid #000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+  }
+  .band-a4.band-single .copy-shell:first-child {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .band-a5.band-one .copy-shell {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .copy-shell {
+    position: relative;
+    flex: 1 1 0;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .copy-id {
+    position: absolute;
+    left: 1.4mm;
+    bottom: 0.4mm;
+    font-size: 5.18pt;
+    font-weight: 800;
+    transform: rotate(-90deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+  }
+  .copy-tag-frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 134.40mm;
+    height: 92.16mm;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .copy-tag-frame.copy-tag-rotated {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  /* A copy label under a turned bill: the bill and its label move 1.6 mm toward the bill's
+     top, so the label is not cut at the sheet's edge (owner, 18 Oct 2026). */
+  .has-copy-tag > .rotated-invoice,
+  .has-copy-tag > .copy-tag-frame.copy-tag-rotated {
+    transform: translate(calc(-50% + 1.6mm), -50%) rotate(90deg);
+  }
+  .copy-tag {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 0.5mm;
+    text-align: center;
+    font-size: 6.05pt;
+    font-weight: 800;
+    letter-spacing: 0.6pt;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .rotated-invoice {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 134.40mm;
+    height: 92.16mm;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+    border: 1.45pt solid #000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+  }
+  .bill-logo-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bill-logo-tr {
+    position: absolute;
+    top: 1.2mm;
+    right: 1.5mm;
+    max-height: 11mm;
+    max-width: 16mm;
+    object-fit: contain;
+  }
+  .bill-logo-wm {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    max-height: 42mm;
+    max-width: 50mm;
+    object-fit: contain;
+  }
+  .top-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 63.36mm 1fr;
+    height: 24.96mm;
+    border-bottom: 0.90pt solid #000;
+    flex-shrink: 0;
+  }
+  .shop-panel {
+    padding: 2mm 2.3mm 1mm;
+    border-right: 0.90pt solid #000;
+    line-height: 1.16;
+    font-size: 5.66pt;
+    overflow: hidden;
+  }
+  .shop-name {
+    font-size: 10.89pt;
+    line-height: 1;
+    font-weight: 900;
+    margin-bottom: 1.6mm;
+  }
+  .shop-party-block {
+    margin-top: 1.1mm;
+    padding-top: 0.9mm;
+    border-top: 0.90pt solid #000;
+    font-size: 5.05pt;
+    line-height: 1.12;
+  }
+  .shop-party-line {
+    margin-bottom: 0.35mm;
+  }
+  .shop-party-lbl {
+    font-weight: 900;
+  }
+  .copy-shell-supplier .shop-panel {
+    padding: 1.4mm 2mm 0.8mm;
+    font-size: 5.10pt;
+    line-height: 1.1;
+  }
+  .copy-shell-supplier .shop-name {
+    font-size: 9.68pt;
+    margin-bottom: 1mm;
+  }
+  .copy-shell-supplier .shop-party-block {
+    margin-top: 0.8mm;
+    padding-top: 0.7mm;
+    font-size: 4.75pt;
+    line-height: 1.08;
+  }
+  .copy-shell-supplier .shop-party-line {
+    margin-bottom: 0.25mm;
+  }
+  .bottom-zone-compact {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto minmax(7mm, auto) !important;
+  }
+  .bottom-zone-compact .compact-note {
+    grid-column: 1 / -1;
+    padding: 0.45mm 1.2mm;
+    border-bottom: 0.90pt solid #000;
+    font-size: 4.84pt;
+    line-height: 1.08;
+    font-weight: 700;
+    white-space: normal;
+  }
+  .bottom-zone-compact .totals-cell-full {
+    grid-column: 1 / -1;
+    grid-row: 2 / 3;
+    border-bottom: none;
+  }
+  .invoice-panel {
+    padding: 1.2mm 2.2mm 0.7mm;
+    overflow: hidden;
+  }
+  .inv-blessing {
+    text-align: center;
+    font-size: 4.41pt;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .inv-title {
+    text-align: center;
+    font-size: 8.81pt;
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 1.5mm;
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.05pt;
+    line-height: 1.18;
+    font-weight: 700;
+  }
+  .meta-table td:first-child { width: 18.24mm; font-weight: 700; }
+  .meta-table td:nth-child(2) { width: 3mm; text-align: center; }
+  .meta-table td:last-child { font-weight: 700; }
+  .table-zone {
+    position: relative;
+    z-index: 2;
+    height: 36.48mm;
+    flex-shrink: 0;
+    display: flex;
+  }
+  .medicine-table {
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .medicine-table th,
+  .medicine-table td {
+    border-right: 0.90pt solid #000;
+    padding: 0.22mm 0.75mm;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .medicine-table th {
+    height: 4.61mm;
+    border-bottom: 0.90pt solid #000;
+    font-size: 6.05pt;
+    font-weight: 900;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .medicine-table td {
+    font-size: 6.26pt;
+    line-height: 1.02;
+  }
+  .medicine-table tbody td,
+  .medicine-table tbody tr + tr td {
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+  }
+  .medicine-table th:last-child,
+  .medicine-table td:last-child { border-right: 0; }
+  .medicine-table .med-name { font-weight: 900; }
+  .medicine-table tr.ret-head td { border-top: 1px solid #000 !important; border-bottom: 1px solid #000 !important;
+    text-align: center; font-weight: 700; letter-spacing: 0.02em; }
+  .medicine-table tr.ret-line .ret-text { font-weight: 600; }
+  .medicine-table tr.ret-total td { border-top: 1px solid #000 !important; font-weight: 700; }
+  .medicine-table .fill-row td {
+    height: 100%;
+    padding: 0;
+    vertical-align: top;
+  }
+  .density-compact .medicine-table td { padding-top: 0.14mm; padding-bottom: 0.14mm; }
+  .density-tight .medicine-table td {
+    padding-top: 0.08mm;
+    padding-bottom: 0.08mm;
+    font-size: 5.36pt;
+    line-height: 1;
+  }
+  .density-max .medicine-table td {
+    padding-top: 0.02mm;
+    padding-bottom: 0.02mm;
+    font-size: 4.75pt;
+    line-height: 0.96;
+  }
+  .bottom-zone {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    border-top: 0.90pt solid #000;
+    display: grid;
+    grid-template-columns: 1fr 42.24mm;
+    grid-template-rows: 10.56mm 1fr;
+  }
+  .gst-strip {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    padding: 1.1mm 1.4mm;
+    border-right: 0.90pt solid #000;
+    border-bottom: 0.90pt solid #000;
+    font-size: 5.40pt;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .totals-cell {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    border-bottom: 0.90pt solid #000;
+    overflow: hidden;
+  }
+  .upright-invoice .sum-table {
+    font-size: 6.22pt;
+  }
+  .upright-invoice .sum-table td {
+    padding: 0.18mm 0.65mm;
+    line-height: 1.02;
+  }
+  .upright-invoice .sum-table .total td {
+    font-size: 6.74pt;
+  }
+  .sum-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    font-size: 7.78pt;
+  }
+  .sum-table td {
+    padding: 0.5mm 1.1mm;
+    line-height: 1;
+  }
+  .sum-table .total td {
+    font-size: 8.47pt;
+    font-weight: 900;
+  }
+  /* Four or more total rows (Gross Total, Prev/Bill/Total Due) in the rotated
+     copies' short box: smaller rows, or Total is the one cut off. */
+  .rotated-invoice .sum-table.sum-dense {
+    font-size: 6.39pt;
+  }
+  .rotated-invoice .sum-table.sum-dense td {
+    padding: 0.15mm 1.1mm;
+    line-height: 1.05;
+  }
+  .rotated-invoice .sum-table.sum-dense .total td {
+    font-size: 7.08pt;
+  }
+  .terms-cell {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    padding: 3mm 2mm 1mm;
+    border-right: 0.90pt solid #000;
+    font-size: 5.70pt;
+    line-height: 1.35;
+  }
+  .wish {
+    font-size: 6.91pt;
+    font-weight: 700;
+    margin-bottom: 1.4mm;
+  }
+  .bottom-zone-has-upi .gst-strip-gst-only {
+    padding: 0.7mm 1.2mm;
+    font-size: 5.01pt;
+    line-height: 1.05;
+    white-space: normal;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .footer-left-panel {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    display: grid;
+    grid-template-columns: 1fr 27mm;
+    align-items: stretch;
+    min-height: 0;
+    border-right: 0.90pt solid #000;
+    overflow: hidden;
+  }
+  .footer-left-panel.footer-left-full {
+    grid-row: 1 / 3;
+    border-top: 0;
+  }
+  .messages-col {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    align-content: stretch;
+    padding: 0;
+    border-right: 0.90pt solid #000;
+    overflow: hidden;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+  }
+  .msg-box {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0.5mm 1.4mm 0;
+    text-align: left;
+    font-size: 5.70pt;
+    font-weight: 700;
+    line-height: 1.1;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 0.90pt solid #000;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+  }
+  .msg-box:last-child {
+    border-bottom: 0;
+  }
+  .bottom-zone-has-upi .msg-box {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .bottom-zone-has-upi .upi-qr-cell {
+    grid-column: auto;
+    grid-row: auto;
+    padding: 0;
+    border-top: 0;
+    border-right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 0;
+    height: 100%;
+  }
+  .bottom-zone-has-upi .signature-cell {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    padding: 1.8mm 1.5mm 0.6mm;
+  }
+  .terms-title {
+    display: inline-block;
+    font-size: 7.08pt;
+    font-style: italic;
+    font-weight: 900;
+    text-decoration: underline;
+    margin-bottom: 2.6mm;
+  }
+  .no-return-line {
+    margin-bottom: 0.7mm;
+  }
+  .signature-cell {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    padding: 2.7mm 1.5mm 0.6mm;
+    text-align: center;
+    font-size: 7.34pt;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  /* "For SHOP" at the top, the caption at the bottom, the gap between them whatever
+     the box allows -- so a short box (A4 copies, extra total rows) shrinks the gap
+     instead of cutting the caption off the bill. */
+  .signature-cell {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .for-shop {
+    margin-bottom: 0;
+    flex: 0 0 auto;
+  }
+  .signature-cell .sign-label {
+    margin-top: auto;
+    flex: 0 0 auto;
+  }
+  .sign-label {
+    font-size: 7.60pt;
+  }
+  /* The new footer (owner, 18 Oct 2026): one row -- messages | signature | totals --
+     as tall as the totals need; the medicine table grows into the height it frees. */
+  .footer-one-row .table-zone {
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 36.48mm;
+  }
+  .bottom-zone.bottom-zone-one-row {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr calc(42.24mm * 0.72) 42.24mm;
+    grid-template-rows: 1fr;
+  }
+  .bottom-zone-one-row .ft-left {
+    border-right: 0.90pt solid #000;
+    padding: 1mm 1.4mm;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .bottom-zone-one-row .ft-msgs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8mm;
+    height: 100%;
+  }
+  .bottom-zone-one-row .ft-gst {
+    font-size: 5.36pt;
+    line-height: 1.15;
+  }
+  .bottom-zone-one-row .ft-nice {
+    font-size: 6.57pt;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  .bottom-zone-one-row .wish { margin: 0; }
+  .bottom-zone-one-row .ft-msgs-upi {
+    display: grid;
+    grid-template-columns: 1fr 20mm;
+    height: 100%;
+  }
+  .bottom-zone-one-row .signature-cell {
+    grid-column: auto;
+    grid-row: auto;
+    border-right: 0.90pt solid #000;
+    padding: 1mm 1mm 0.6mm;
+    justify-content: flex-end;
+  }
+  .bottom-zone-one-row .signature-cell .sign-stack { height: 100%; }
+  /* The middle box: the shop's name at its foot, never wider than the box, and the
+     uploaded signature over the whole box (transparent PNG), as if signed on the name. */
+  .bottom-zone-one-row .signature-cell:has(.sign-img-cover) { overflow: visible; z-index: 3; }
+  .sign-shop-box {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    height: 100%;
+  }
+  .sign-shop {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 9.85pt;
+    font-family: Arial, 'Segoe UI', Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 10px;
+    fill: #000;
+    position: relative;
+    z-index: 1;
+  }
+  .sign-shop.sign-shop-2 { max-height: 18.25pt; }
+  /* Across the whole box; a signature wider than the box is tall may rise above it, as a
+     hand signature does over the line, so it takes the box's full width. */
+  .sign-img-cover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 165%;
+    object-fit: contain;
+    object-position: center bottom;
+    z-index: 2;
+  }
+  .bottom-zone-one-row .totals-cell {
+    grid-column: auto;
+    grid-row: auto;
+    border-bottom: 0;
+  }
+  .bottom-zone-one-row .sum-table { height: auto; }
+  .for-shop.for-shop-signed {
+    margin-bottom: 0;
+  }
+  /* The picture takes the gap a hand signature would, and shrinks when the box is
+     shorter (A4 copies), so the caption under it is never pushed out. */
+  .sign-stack {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .sign-img-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: visible;
+  }
+  /* Always signature-sized; where the box is short (A4 copies) the picture runs
+     over the words above and below it, as a hand signature would. */
+  .sign-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 8.64mm;
+    width: auto;
+    max-width: 92%;
+    object-fit: contain;
+  }
+  .sign-stack .for-shop,
+  .sign-stack .sign-label {
+    position: relative;
+    z-index: 1;
+  }
+  .upi-qr-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    padding: 1mm 0.6mm;
+    box-sizing: border-box;
+  }
+  .upi-qr {
+    width: 18mm;
+    height: 18mm;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+  .upi-amt {
+    font-size: 4.84pt;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-top: 0.4mm;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cut-separator {
+    position: relative;
+    flex: 0 0 5.76mm;
+    height: 100%;
+  }
+  .cut-separator::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    transform: translateX(-50%);
+    border-left: 1pt dashed #000;
+  }
+  .cut-copy {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6mm;
+    padding: 0.8mm 0.4mm;
+    background: #fff;
+    font-size: 4.58pt;
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .cut-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    background: #fff;
+    padding: 0.7mm 0.35mm;
+  }
+  .scissors {
+    display: block;
+    font-size: 6.91pt;
+    line-height: 1;
+    transform: rotate(45deg);
+    transform-origin: center;
+  }
+  .c { text-align: center; }
+  .r { text-align: right; }
+  .l { text-align: left; }
+  @media print {
+    @page { size: 148mm 210mm; margin: 0; }
+    html, body {
+      width: 148mm !important;
+      height: 210mm !important;
+      overflow: hidden !important;
+    }
+    html.preview-mode, html.preview-mode body {
+      background: transparent !important;
+    }
+  }
+</style>
+</head>
+<body class="density-normal a5-portrait for-pdf-save a5-pdf-one-bottom">
+
+<div class="print-toolbar">
+  <span class="hint">A5 Portrait — 1 upright copy, bottom half · 1 upright bill on A5 portrait — bottom half · fit 96% · minimum page margins · 100% scale</span>
+  <button type="button" class="print-btn" onclick="window.print()">&#128424; Print Bill</button>
+</div>
+
+<div class="bill-page"><div class="band-a5p-spacer" aria-hidden="true"></div><div class="bill-band band-a5p-half band-a5p-bottom">
+  <section class="copy-shell">
+    
+    <div class="upright-invoice footer-one-row">
+      
+      <div class="top-grid">
+        <div class="shop-panel">
+          <div class="shop-name">SHREE SAMARTH MEDICAL</div>
+          <div>Shop No. 3, Samarth Complex, Shegaon Road, Khamgaon, Dist. Buldhana - 444303</div><div>E-Mail : shreesamarthmedical@example.com</div><div>Phone : 9822112211</div><div>GSTIN : 27ABCDE1234F1Z5</div><div>DL.No. : 20B-MH-AKL-123456 / 21B-MH-AKL-123457</div><div>FSSAI : 11526012000123</div>
+          
+        </div>
+        <div class="invoice-panel">
+          <div class="inv-blessing">SHREE GANESHAY NAMAH</div>
+          <div class="inv-title">GST INVOICE</div>
+          <table class="meta-table">
+            <tbody>
+              <tr><td>BILL NO.</td><td>:</td><td>SCB593</td></tr>
+              <tr><td>Date</td><td>:</td><td>04/12/26</td></tr>
+              <tr><td>Pt.NAME</td><td>:</td><td>Ramesh Wagh</td></tr>
+              <tr><td>Pt.ADD.</td><td>:</td><td>Nandura</td></tr>
+          <tr><td>Dr.NAME</td><td>:</td><td>DR. DESHMUKH</td></tr>
+          <tr><td>Dr.Reg.</td><td>:</td><td>MMC/2015/07788</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-zone">
+      <table class="medicine-table">
+        <colgroup><col style="width:6%"><col style="width:37%"><col style="width:15%"><col style="width:8%"><col style="width:7%"><col style="width:13%"><col style="width:14%"></colgroup>
+        <thead><tr><th class="c">Sr.N</th><th class="l">Name of Medicine</th><th class="c">Batch no</th><th class="c">Exp</th><th class="c">QTY</th><th class="r">MRP</th><th class="r">Amount</th></tr></thead>
+        <tbody><tr><td class="c">1</td><td class="med-name"><b><i>OTOGESIC EAR DROPS 5ML</i></b></td><td class="c"><b><i>PS2272</i></b></td><td class="c"><b><i>01/27</i></b></td><td class="c">1</td><td class="r"><b><i>86.00</i></b></td><td class="r">86.00</td></tr><tr><td class="c">2</td><td class="med-name"><b><i>THYRONORM 50</i></b></td><td class="c"><b><i>HK1992</i></b></td><td class="c"><b><i>03/28</i></b></td><td class="c">120</td><td class="r"><b><i>1.21</i></b></td><td class="r">145.00</td></tr><tr><td class="c">3</td><td class="med-name"><b><i>VOLINI GEL 30G</i></b></td><td class="c"><b><i>GF5080</i></b></td><td class="c"><b><i>04/28</i></b></td><td class="c">1</td><td class="r"><b><i>155.00</i></b></td><td class="r">155.00</td></tr><tr><td class="c">4</td><td class="med-name"><b><i>DOLO 650</i></b></td><td class="c"><b><i>GC8303</i></b></td><td class="c"><b><i>07/28</i></b></td><td class="c">45</td><td class="r"><b><i>2.24</i></b></td><td class="r">100.80</td></tr><tr><td class="c">5</td><td class="med-name"><b><i>TELMA-H</i></b></td><td class="c"><b><i>RJ4602</i></b></td><td class="c"><b><i>05/28</i></b></td><td class="c">15</td><td class="r"><b><i>15.67</i></b></td><td class="r">235.00</td></tr><tr class="fill-row"><td class="c"></td><td class="l"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="r"></td><td class="r"></td></tr></tbody>
+      </table></div>
+
+      
+      <div class="bottom-zone bottom-zone-one-row" style="height: 12.00mm;">
+        <div class="ft-left"><div class="ft-msgs"><div class="ft-gst"><b>GST</b> Taxable 671.17 | SGST 25.31 | CGST 25.32</div><div class="ft-nice">HAVE A NICE DAY</div></div></div>
+        <div class="signature-cell"><div class="sign-shop-box"><svg class="sign-shop sign-shop-2" viewBox="0 0 107 24" preserveAspectRatio="xMidYMax meet" role="img" aria-label="SHREE SAMARTH MEDICAL"><text x="50%" y="10" text-anchor="middle">SHREE SAMARTH</text><text x="50%" y="22" text-anchor="middle">MEDICAL</text></svg></div></div>
+        <div class="totals-cell">
+          <table class="sum-table">
+            <tr><td>GST</td><td class="r">50.63</td></tr><tr class="total"><td>Total</td><td class="r">722.00</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+  </section></div></div>
+</body>
+</html>

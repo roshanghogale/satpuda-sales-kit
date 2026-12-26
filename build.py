@@ -1,0 +1,195 @@
+"""Build the sales booklet PDFs from pages.json + shots/ on the company letterhead.
+
+python build.py            -> out/Satpuda_Core_PC_Guide_EN.pdf and _MR.pdf (with pitch boxes)
+python build.py --shop     -> also *_SHOP.pdf editions without the pitch boxes (for shop owners)
+Rendering: Microsoft Edge headless print-to-pdf (Devanagari via Nirmala UI).
+Letterhead: brand/letterhead.pdf -> brand/letterhead.png (rasterized once, used as page background).
+"""
+import html, json, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+# Own profile: with the default one, Edge hands the job to any Edge already running and never exits.
+EDGE_PROFILE = f"--user-data-dir={os.path.join(os.path.dirname(os.path.abspath(__file__)), '.edge-profile')}"
+PAGES = json.load(open(os.path.join(ROOT, "pages.json"), encoding="utf-8"))
+LH_PDF = os.path.join(ROOT, "brand", "letterhead.pdf")
+LH_PNG = os.path.join(ROOT, "brand", "letterhead.png")
+
+
+def ensure_letterhead():
+    if os.path.isfile(LH_PNG) and os.path.getmtime(LH_PNG) >= os.path.getmtime(LH_PDF):
+        return
+    import pymupdf
+    doc = pymupdf.open(LH_PDF)
+    doc[0].get_pixmap(matrix=pymupdf.Matrix(3, 3), alpha=False).save(LH_PNG)
+
+
+def furl(path):
+    return "file:///" + path.replace(os.sep, "/")
+
+
+# Letterhead geometry (A4): header art ends ~48 mm from the top, footer strip starts ~262 mm.
+CSS = """
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Nirmala UI', 'Segoe UI', Arial, sans-serif; color: #1b2636; }
+.page { width: 210mm; height: 297mm; padding: 51mm 16mm 38mm; page-break-after: always; position: relative; overflow: hidden;
+        background: url('%(lh)s') no-repeat 0 0 / 210mm 297mm; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4mm;
+       background: linear-gradient(90deg, #2b1c7a 0%%, #1f4fa3 55%%, #1299c4 100%%); color: #fff;
+       border-radius: 3mm; padding: 2.6mm 5mm; box-shadow: 0 2mm 5mm rgba(31,79,163,.18); }
+.top h1 { font-size: 14.5pt; margin: 0; font-weight: 700; letter-spacing: .01em; }
+.top .num { font-size: 8.5pt; background: rgba(255,255,255,.18); border-radius: 10mm; padding: 1mm 3mm; white-space: nowrap; }
+.shot { width: 100%%; border: 1px solid #d7deea; border-radius: 3mm; display: block; box-shadow: 0 1.5mm 4mm rgba(20,40,80,.10); background: #fff; }
+.shot.small { width: 60%%; margin: 0 auto; }
+.what { font-size: 10.3pt; line-height: 1.5; margin: 3.5mm 0 2mm; }
+h2 { font-size: 9pt; color: #1f4fa3; margin: 3mm 0 1.5mm; text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: 2mm; }
+h2::before { content: ''; width: 2.4mm; height: 2.4mm; border-radius: 50%%; background: linear-gradient(135deg, #7a2bd6, #1299c4); }
+ol.steps { list-style: none; margin: 0; padding: 0; font-size: 9.8pt; line-height: 1.45; counter-reset: st; }
+ol.steps li { counter-increment: st; position: relative; padding-left: 7.5mm; margin-bottom: 1.3mm; }
+ol.steps li::before { content: counter(st); position: absolute; left: 0; top: .2mm; width: 5.4mm; height: 5.4mm; border-radius: 50%%;
+        background: linear-gradient(135deg, #1f4fa3, #1299c4); color: #fff; font-size: 7.6pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.card { border-radius: 3mm; padding: 2.6mm 4mm 2.6mm 11mm; font-size: 9.6pt; line-height: 1.45; margin-top: 2.6mm; position: relative; }
+.card::before { position: absolute; left: 3.2mm; top: 2.4mm; width: 5.6mm; height: 5.6mm; border-radius: 50%%; color: #fff; font-size: 8.5pt; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; }
+.sell { background: #eaf7ee; border: 1px solid #bfe5cb; }
+.sell::before { content: '\\2713'; background: #1aa34a; }
+.pitch { background: #fff4e3; border: 1px solid #f4d6a6; }
+.pitch::before { content: '\\27A4'; background: #e4891a; }
+.card b { color: #14203a; }
+.meta { position: absolute; bottom: 31.5mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.8pt; color: #7d8aa0; }
+.meta .pg { background: #eef2f9; color: #1f4fa3; border-radius: 10mm; padding: .8mm 3mm; font-weight: 700; }
+.cover { padding: 62mm 18mm 40mm; }
+.hero { background: linear-gradient(135deg, #2b1c7a 0%%, #1f4fa3 55%%, #1299c4 100%%); color: #fff; border-radius: 6mm; padding: 16mm 14mm 14mm;
+        box-shadow: 0 6mm 14mm rgba(31,79,163,.28); }
+.hero h1 { font-size: 34pt; margin: 0 0 3mm; line-height: 1.1; }
+.hero h2 { font-size: 15pt; color: #d9e6ff; margin: 0 0 9mm; font-weight: 400; text-transform: none; letter-spacing: 0; display: block; }
+.hero h2::before { display: none; }
+.hero p { font-size: 11pt; color: #eef4ff; line-height: 1.6; margin: 0; }
+.chips { display: flex; gap: 2.5mm; flex-wrap: wrap; margin-top: 9mm; }
+.chip { border: 1px solid rgba(255,255,255,.55); border-radius: 10mm; padding: 1.3mm 4mm; font-size: 9pt; color: #fff; }
+.cover .tag { margin-top: 10mm; font-size: 9.5pt; color: #5e6c82; text-align: center; }
+.cover .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 10mm; }
+.cover .feat div { background: #fff; border: 1px solid #dde4ef; border-radius: 3mm; padding: 3mm 3.5mm; font-size: 9.2pt; line-height: 1.35; color: #1b2636; box-shadow: 0 1mm 3mm rgba(20,40,80,.06); }
+.cover .feat b { display: block; color: #1f4fa3; font-size: 10pt; margin-bottom: .8mm; }
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 6mm; list-style: none; margin: 0; padding: 0; counter-reset: tc; }
+.toc li { counter-increment: tc; font-size: 9.8pt; line-height: 1.3; padding: 1.6mm 2mm 1.6mm 9mm; position: relative; border-bottom: 1px solid #e6ebf3; }
+.toc li::before { content: counter(tc); position: absolute; left: 0; top: 1.6mm; width: 6mm; text-align: right; color: #1299c4; font-weight: 700; font-size: 9pt; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
+.two img { width: 100%%; border: 1px solid #d7deea; border-radius: 3mm; box-shadow: 0 1.5mm 4mm rgba(20,40,80,.10); background: #fff; }
+.two.stack { display: flex; flex-direction: column; gap: 3mm; }
+.kv { width: 100%%; border-collapse: separate; border-spacing: 0 1.2mm; font-size: 9.6pt; margin-top: 1mm; }
+.kv td { padding: 2mm 3mm; vertical-align: top; background: #f4f7fc; line-height: 1.4; }
+.kv td:first-child { font-weight: 700; width: 30%%; color: #1f4fa3; border-radius: 2.5mm 0 0 2.5mm; background: #e9effa; }
+.kv td:last-child { border-radius: 0 2.5mm 2.5mm 0; }
+""" % {"lh": furl(LH_PNG)}
+
+
+def t(d, lang):
+    if isinstance(d, dict):
+        return d.get(lang) or d.get("en") or ""
+    return d or ""
+
+
+def esc(s):
+    return html.escape(str(s))
+
+
+def img_tag(name, cls="shot"):
+    path = os.path.join(ROOT, "shots", name)
+    if not os.path.isfile(path):
+        return f'<div class="shot" style="height:70mm;display:flex;align-items:center;justify-content:center;color:#999">[{esc(name)} missing]</div>'
+    return f'<img class="{cls}" src="{furl(path)}">'
+
+
+def render(lang, with_pitch):
+    L = {"en": {"steps": "How the shop uses it", "sell": "Why shops like it",
+                "pitch": "How to show it at the counter", "toc": "Contents", "page": "Page",
+                "chips": ["PC app", "Works offline", "Retail + wholesale", "GST + Drug Inspector reports"],
+                "feat": [("No AMC", "One-time price for the PC software."),
+                         ("Offline first", "Billing never waits for the net."),
+                         ("Bill import", "Supplier PDF, Excel or photo fills the purchase."),
+                         ("Phone + web", "Owner's phone and a second counter."),
+                         ("Old data in", "Micropro / PharmaZip / Medivision loaded."),
+                         ("Local team", "Setup, training and updates included.")]},
+         "mr": {"steps": "दुकानात कसं वापरतात", "sell": "दुकानदारांना हे का आवडतं",
+                "pitch": "काउंटरवर कसं दाखवायचं", "toc": "अनुक्रमणिका", "page": "पान",
+                "chips": ["PC अ‍ॅप", "ऑफलाइन चालतं", "रिटेल + होलसेल", "GST + ड्रग इन्स्पेक्टर रिपोर्ट"],
+                "feat": [("AMC नाही", "PC सॉफ्टवेअरची किंमत एकदाच."),
+                         ("ऑफलाइन फर्स्ट", "बिलिंग नेटसाठी कधीच थांबत नाही."),
+                         ("बिल इम्पोर्ट", "सप्लायरचं PDF, Excel किंवा फोटो खरेदी भरतं."),
+                         ("फोन + वेब", "मालकाचा फोन आणि दुसरा काउंटर."),
+                         ("जुना डेटा आत", "Micropro / PharmaZip / Medivision भरून मिळतं."),
+                         ("स्थानिक टीम", "सेटअप, प्रशिक्षण, अपडेट समाविष्ट.")]}}[lang]
+    meta = PAGES["meta"]
+    out = [f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><style>{CSS}</style></head><body>"]
+    # cover
+    chips = "".join(f"<span class='chip'>{esc(c)}</span>" for c in L["chips"])
+    feat = "".join(f"<div><b>{esc(a)}</b>{esc(b)}</div>" for a, b in L["feat"])
+    out.append(f"<div class='page cover'><div class='hero'><h1>{esc(t(meta['title'], lang))}</h1><h2>{esc(t(meta['subtitle'], lang))}</h2>"
+               f"<p>{esc(t(meta['cover_text'], lang))}</p><div class='chips'>{chips}</div></div>"
+               f"<div class='feat'>{feat}</div><div class='tag'>{esc(t(meta['cover_tag'], lang))}</div></div>")
+    # toc
+    out.append(f"<div class='page'><div class='top'><h1>{L['toc']}</h1></div><ol class='toc'>")
+    for pg in PAGES["pages"]:
+        out.append(f"<li>{esc(t(pg['title'], lang))}</li>")
+    out.append("</ol></div>")
+    n = 2
+    for pg in PAGES["pages"]:
+        n += 1
+        out.append(f"<div class='page'><div class='top'><h1>{esc(t(pg['title'], lang))}</h1><span class='num'>{L['page']} {n}</span></div>")
+        kind = pg.get("kind", "screen")
+        if kind == "screen":
+            out.append(img_tag(pg["shot"]))
+        elif kind == "two":
+            out.append("<div class='two" + (" stack" if pg.get("stack") else "") + "'>" + "".join(img_tag(s, "") for s in pg["shots"]) + "</div>")
+        elif kind == "small":
+            out.append(img_tag(pg["shot"], "shot small"))
+        if pg.get("what"):
+            out.append(f"<div class='what'>{esc(t(pg['what'], lang))}</div>")
+        if pg.get("steps"):
+            out.append(f"<h2>{L['steps']}</h2><ol class='steps'>" + "".join(f"<li>{esc(t(s, lang))}</li>" for s in pg["steps"]) + "</ol>")
+        if pg.get("table"):
+            out.append("<table class='kv'>" + "".join(f"<tr><td>{esc(t(k, lang))}</td><td>{esc(t(v, lang))}</td></tr>" for k, v in pg["table"]) + "</table>")
+        if pg.get("sell"):
+            out.append(f"<div class='card sell'><b>{L['sell']}:</b> {esc(t(pg['sell'], lang))}</div>")
+        if with_pitch and pg.get("pitch"):
+            out.append(f"<div class='card pitch'><b>{L['pitch']}:</b> {esc(t(pg['pitch'], lang))}</div>")
+        out.append(f"<div class='meta'><span>{esc(t(meta['footer'], lang))}</span><span class='pg'>{n}</span></div></div>")
+    out.append("</body></html>")
+    return "\n".join(out)
+
+
+def to_pdf(html_path, pdf_path):
+    subprocess.run([EDGE, EDGE_PROFILE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                    f"--print-to-pdf={pdf_path}", furl(html_path)],
+                   check=True, capture_output=True, timeout=180)
+
+
+def preview(lang, idx, out_png):
+    """Rasterize one page (0 = cover, 1 = contents, 2.. = pages) for a visual check. out_png must be absolute."""
+    ensure_letterhead()
+    doc = render(lang, True)
+    head, body = doc.split("<body>", 1)
+    pages = body.split("<div class='page")
+    page_html = "<div class='page" + pages[idx + 1]
+    if idx + 1 == len(pages) - 1:
+        page_html = page_html.replace("</body></html>", "")
+    tmp = os.path.join(ROOT, "out", f"_preview_{lang}_{idx}.html")
+    open(tmp, "w", encoding="utf-8").write(head + "<body>" + page_html + "</body></html>")
+    subprocess.run([EDGE, EDGE_PROFILE, "--headless=new", "--disable-gpu", "--window-size=794,1123", "--force-device-scale-factor=1.5",
+                    f"--screenshot={out_png}", furl(tmp)], check=True, capture_output=True, timeout=120)
+
+
+if __name__ == "__main__":
+    shop = "--shop" in sys.argv
+    os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    ensure_letterhead()
+    for lang in ("en", "mr"):
+        for pitch in ([True, False] if shop else [True]):
+            name = f"Satpuda_Core_PC_Guide_{lang.upper()}{'' if pitch else '_SHOP'}"
+            hp = os.path.join(ROOT, "out", name + ".html")
+            open(hp, "w", encoding="utf-8").write(render(lang, pitch))
+            to_pdf(hp, os.path.join(ROOT, "out", name + ".pdf"))
+            print("built", name + ".pdf")

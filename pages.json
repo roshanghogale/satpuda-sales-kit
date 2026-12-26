@@ -1,0 +1,1262 @@
+{
+ "meta": {
+  "title": {
+   "en": "Satpuda Core",
+   "mr": "सतपुडा कोअर"
+  },
+  "subtitle": {
+   "en": "Medical shop software — screen by screen guide (PC app)",
+   "mr": "मेडिकल दुकानाचं सॉफ्टवेअर — प्रत्येक स्क्रीनची ओळख (PC अ‍ॅप)"
+  },
+  "cover_text": {
+   "en": "Billing, purchase, stock, expiry, udhari, GST and drug-licence reports for a medical shop — on one PC, working with or without internet. Every page of this guide shows one screen as the shop sees it, what it does, and how it is used at the counter.",
+   "mr": "बिलिंग, खरेदी, स्टॉक, एक्स्पायरी, उधारी, GST आणि ड्रग लायसन्सचे रिपोर्ट — एकाच PC वर, इंटरनेट असो वा नसो. या मार्गदर्शकाच्या प्रत्येक पानावर एक स्क्रीन दुकानाला दिसते तशी दाखवली आहे, ती काय करते आणि काउंटरवर कशी वापरतात ते सांगितलं आहे."
+  },
+  "cover_tag": {
+   "en": "Satpuda Core Private Limited · Sales edition 1 · 26 December 2026",
+   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · विक्री प्रत १ · २६ डिसेंबर २०२६"
+  },
+  "footer": {
+   "en": "Satpuda Core — PC app guide. Screens from a demo shop; all names and numbers are made up.",
+   "mr": "सतपुडा कोअर — PC अ‍ॅप मार्गदर्शक. डेमो दुकानाच्या स्क्रीन; सर्व नावं आणि आकडे काल्पनिक."
+  }
+ },
+ "pages": [
+  {
+   "id": "intro",
+   "kind": "none",
+   "title": {
+    "en": "What the shop gets",
+    "mr": "दुकानाला काय मिळतं"
+   },
+   "what": {
+    "en": "Satpuda Core is a complete medical-shop system: a Windows PC program for the counter, an Android app for the owner's phone, and a web login for any browser. All three show the same shop. The PC keeps its own copy of the data, so billing never stops when the internet is down.",
+    "mr": "सतपुडा कोअर म्हणजे मेडिकल दुकानासाठी पूर्ण यंत्रणा: काउंटरसाठी Windows PC प्रोग्राम, मालकाच्या फोनसाठी Android अ‍ॅप आणि कोणत्याही ब्राउझरमधून वेब लॉगिन. तिन्ही ठिकाणी एकच दुकान दिसतं. PC स्वतःजवळ डेटाची प्रत ठेवतो, त्यामुळे इंटरनेट गेलं तरी बिलिंग थांबत नाही."
+   },
+   "table": [
+    [
+     {
+      "en": "Billing",
+      "mr": "बिलिंग"
+     },
+     {
+      "en": "GST tax invoice, A4 / A5 / A6 paper, dot-matrix slip, wholesale invoice. Save and print with one key.",
+      "mr": "GST टॅक्स इनव्हॉइस, A4 / A5 / A6 कागद, डॉट-मॅट्रिक्स स्लिप, होलसेल इनव्हॉइस. एका बटणात सेव्ह आणि प्रिंट."
+     }
+    ],
+    [
+     {
+      "en": "Purchase & stock",
+      "mr": "खरेदी आणि स्टॉक"
+     },
+     {
+      "en": "Supplier bill entry with batch, expiry, MRP and rate. Stock, expiry and schedule tracked per batch.",
+      "mr": "बॅच, एक्स्पायरी, MRP आणि रेटसह सप्लायरचं बिल. प्रत्येक बॅचचा स्टॉक, एक्स्पायरी आणि शेड्यूल."
+     }
+    ],
+    [
+     {
+      "en": "Udhari & payments",
+      "mr": "उधारी आणि पेमेंट"
+     },
+     {
+      "en": "Customer dues on every bill, supplier dues, part payments, ledgers.",
+      "mr": "प्रत्येक बिलावर ग्राहकाची उधारी, सप्लायरची बाकी, अर्धवट पेमेंट, खातेवही."
+     }
+    ],
+    [
+     {
+      "en": "Returns",
+      "mr": "रिटर्न"
+     },
+     {
+      "en": "Sales return, purchase return, expired write-off with supplier-wise slip.",
+      "mr": "सेल्स रिटर्न, परचेस रिटर्न, एक्स्पायर्ड माल सप्लायरप्रमाणे स्लिपसह."
+     }
+    ],
+    [
+     {
+      "en": "Reports",
+      "mr": "रिपोर्ट"
+     },
+     {
+      "en": "GSTR-1, GSTR-3B, HSN summary, schedule H / H1 register, drug-inspector stock register, doctor-wise margin, day book.",
+      "mr": "GSTR-1, GSTR-3B, HSN सारांश, शेड्यूल H / H1 रजिस्टर, ड्रग इन्स्पेक्टर स्टॉक रजिस्टर, डॉक्टरप्रमाणे मार्जिन, रोजकीर्द."
+     }
+    ],
+    [
+     {
+      "en": "Medicine master",
+      "mr": "औषध मास्टर"
+     },
+     {
+      "en": "3.9 lakh medicine names with pack, MRP, HSN and schedule — new purchase lines fill themselves.",
+      "mr": "३.९ लाख औषधांची नावं, पॅक, MRP, HSN आणि शेड्यूलसह — नवीन खरेदीच्या ओळी आपोआप भरतात."
+     }
+    ],
+    [
+     {
+      "en": "Works offline",
+      "mr": "ऑफलाइन चालतं"
+     },
+     {
+      "en": "Bills save on the PC first and reach the phone and web when the net returns.",
+      "mr": "बिल आधी PC वर सेव्ह होतं, नेट आल्यावर फोन आणि वेबवर पोहोचतं."
+     }
+    ],
+    [
+     {
+      "en": "Old data",
+      "mr": "जुना डेटा"
+     },
+     {
+      "en": "Stock, customers, suppliers and old bills moved in from Micropro, PharmaZip, Medivision and similar software.",
+      "mr": "Micropro, PharmaZip, Medivision अशा सॉफ्टवेअरमधून स्टॉक, ग्राहक, सप्लायर आणि जुनी बिलं आणून दिली जातात."
+     }
+    ]
+   ],
+   "pitch": {
+    "en": "Open with the two things every owner worries about: 'Your billing never stops when the net goes, and your old data comes with you.' Then ask which software they use today and how many bills a day.",
+    "mr": "प्रत्येक मालकाच्या दोन काळज्यांपासून सुरुवात करा: 'नेट गेलं तरी बिलिंग थांबत नाही, आणि तुमचा जुना डेटा तुमच्यासोबत येतो.' मग विचारा — आज कोणतं सॉफ्टवेअर वापरता आणि दिवसाला किती बिलं होतात."
+   }
+  },
+  {
+   "id": "why",
+   "kind": "none",
+   "title": {
+    "en": "Why shops pick Satpuda Core",
+    "mr": "दुकानं सतपुडा कोअर का निवडतात"
+   },
+   "what": {
+    "en": "The seven points that close most sales. Say them in this order; each one is shown on a later page of this guide.",
+    "mr": "बहुतेक विक्री याच सात मुद्द्यांवर होते. याच क्रमाने सांगा; प्रत्येक मुद्दा या मार्गदर्शकाच्या पुढच्या पानावर दाखवला आहे."
+   },
+   "table": [
+    [
+     {
+      "en": "No AMC",
+      "mr": "AMC नाही"
+     },
+     {
+      "en": "The PC software is a one-time purchase with no yearly maintenance charge. Only the optional cloud pack (phone app, web, bill-photo reading, online backup) is a yearly plan. Quote prices from the office price sheet.",
+      "mr": "PC सॉफ्टवेअर एकदाच विकत; दरवर्षी मेंटेनन्स चार्ज नाही. फक्त ऐच्छिक क्लाउड पॅक (फोन अ‍ॅप, वेब, बिल-फोटो वाचन, ऑनलाइन बॅकअप) वार्षिक आहे. किंमत ऑफिसच्या दरपत्रकातूनच सांगा."
+     }
+    ],
+    [
+     {
+      "en": "Works without internet",
+      "mr": "इंटरनेटशिवाय चालतं"
+     },
+     {
+      "en": "Billing, stock and reports live on the shop's PC. Net only carries copies to the phone. Light or net gone, billing continues.",
+      "mr": "बिलिंग, स्टॉक, रिपोर्ट दुकानाच्या PC वरच. नेट फक्त फोनवर प्रत नेतं. लाईट/नेट गेलं तरी बिलिंग चालू."
+     }
+    ],
+    [
+     {
+      "en": "Supplier bill in, by photo or PDF",
+      "mr": "सप्लायरचं बिल फोटो/PDF ने आत"
+     },
+     {
+      "en": "A supplier's bill comes in as PDF, Excel or a phone photo. Lines, batches, expiry and GST fill themselves; the shop only checks.",
+      "mr": "सप्लायरचं बिल PDF, Excel किंवा फोनच्या फोटोने येतं. ओळी, बॅच, एक्स्पायरी, GST आपोआप भरतात; दुकान फक्त तपासतं."
+     }
+    ],
+    [
+     {
+      "en": "Old software's data comes along",
+      "mr": "जुन्या सॉफ्टवेअरचा डेटा सोबत"
+     },
+     {
+      "en": "Micropro, PharmaZip, Medivision backups are loaded by the office before go-live: stock, parties, dues, old bills.",
+      "mr": "Micropro, PharmaZip, Medivision चे बॅकअप ऑफिस सुरू होण्याआधी भरतं: स्टॉक, पार्ट्या, उधारी, जुनी बिलं."
+     }
+    ],
+    [
+     {
+      "en": "Drug Inspector ready",
+      "mr": "ड्रग इन्स्पेक्टरसाठी तयार"
+     },
+     {
+      "en": "Schedule H/H1 register, stock register, expired-stock report and GST returns come out of the same data in one click.",
+      "mr": "शेड्यूल H/H1 रजिस्टर, स्टॉक रजिस्टर, एक्स्पायर्ड रिपोर्ट आणि GST रिटर्न एकाच डेटातून एका क्लिकने."
+     }
+    ],
+    [
+     {
+      "en": "PC + phone + web",
+      "mr": "PC + फोन + वेब"
+     },
+     {
+      "en": "Owner sees today's sale and udhari on the phone; a second counter can bill from a browser. One bill series, no clashes.",
+      "mr": "मालकाला फोनवर आजची विक्री आणि उधारी दिसते; दुसरा काउंटर ब्राउझरमधून बिल करू शकतो. एकच बिल सिरीज, गोंधळ नाही."
+     }
+    ],
+    [
+     {
+      "en": "Marathi support, local team",
+      "mr": "मराठी सपोर्ट, स्थानिक टीम"
+     },
+     {
+      "en": "Setup at the shop, training at the counter, updates included. Buldhana-based team on the phone.",
+      "mr": "दुकानात सेटअप, काउंटरवर प्रशिक्षण, अपडेट समाविष्ट. बुलढाण्याची टीम फोनवर."
+     }
+    ]
+   ],
+   "sell": {
+    "en": "Most shops today pay a yearly AMC to software they barely use. 'No AMC + works offline' alone opens the conversation.",
+    "mr": "आजची बहुतेक दुकानं क्वचित वापरल्या जाणाऱ्या सॉफ्टवेअरला दरवर्षी AMC देतात. 'AMC नाही + ऑफलाइन चालतं' एवढ्यानेच संवाद सुरू होतो."
+   },
+   "pitch": {
+    "en": "Ask: 'How much did you pay your software this year, and did anyone come when it stopped?' Then go to the no-AMC point.",
+    "mr": "विचारा: 'या वर्षी सॉफ्टवेअरला किती दिले, आणि बंद पडलं तेव्हा कोणी आलं का?' मग AMC-नाही मुद्द्यावर या."
+   }
+  },
+  {
+   "id": "home",
+   "kind": "screen",
+   "shot": "home.png",
+   "title": {
+    "en": "Home — dashboard and quick actions",
+    "mr": "होम — डॅशबोर्ड आणि क्विक अ‍ॅक्शन"
+   },
+   "what": {
+    "en": "The first screen when the shop opens the app. Today's sales, money collected, bill count, customer udhari, supplier dues and stock value are on one line. The left column opens every daily job with one click or one key.",
+    "mr": "अ‍ॅप उघडल्यावर दिसणारी पहिली स्क्रीन. आजची विक्री, जमा झालेले पैसे, बिलांची संख्या, ग्राहकांची उधारी, सप्लायरची बाकी आणि स्टॉकची किंमत एका ओळीत. डावीकडच्या बटणांनी रोजचं प्रत्येक काम एका क्लिकने किंवा एका कीने उघडतं."
+   },
+   "steps": [
+    {
+     "en": "Press B for a new bill, P for a new purchase, I for inventory — no mouse needed.",
+     "mr": "नवीन बिलासाठी B, नवीन खरेदीसाठी P, इन्व्हेंटरीसाठी I दाबा — माऊसची गरज नाही."
+    },
+    {
+     "en": "The numbers 0–8 on the top bar jump straight to that screen.",
+     "mr": "वरच्या पट्टीवरचे ०–८ आकडे थेट त्या स्क्रीनवर नेतात."
+    },
+    {
+     "en": "The owner can hide any dashboard box or quick action from Settings → Appearance.",
+     "mr": "मालक Settings → Appearance मधून कोणताही डॅशबोर्ड बॉक्स किंवा बटण लपवू शकतो."
+    },
+    {
+     "en": "Alerts for low stock and near-expiry medicines show here when the app opens.",
+     "mr": "कमी स्टॉक आणि एक्स्पायरी जवळ आलेल्या औषधांचे अलर्ट अ‍ॅप उघडताच इथे दिसतात."
+    }
+   ],
+   "sell": {
+    "en": "The owner sees the day's money and udhari the moment the shop opens — no report to run.",
+    "mr": "दुकान उघडताच मालकाला दिवसाचे पैसे आणि उधारी दिसते — कोणताही रिपोर्ट काढावा लागत नाही."
+   },
+   "pitch": {
+    "en": "Point at Customer Due and Supplier Due. Ask: 'Right now, do you know these two numbers for your shop?' Most owners do not.",
+    "mr": "Customer Due आणि Supplier Due कडे बोट दाखवा. विचारा: 'आत्ता तुमच्या दुकानाचे हे दोन आकडे तुम्हाला माहीत आहेत का?' बहुतेक मालकांना माहीत नसतात."
+   }
+  },
+  {
+   "id": "sales",
+   "kind": "screen",
+   "shot": "sales_bill.png",
+   "title": {
+    "en": "Sales — making a bill",
+    "mr": "सेल्स — बिल बनवणं"
+   },
+   "what": {
+    "en": "The whole bill is on one screen: customer, doctor, medicines, discount, cash / online split and the print buttons. Type the first letters of a medicine, pick it, type the quantity, press Enter. Stock, batch and expiry are picked for you.",
+    "mr": "संपूर्ण बिल एकाच स्क्रीनवर: ग्राहक, डॉक्टर, औषधं, डिस्काउंट, कॅश / ऑनलाइन विभागणी आणि प्रिंटची बटणं. औषधाची पहिली अक्षरं टाइप करा, निवडा, नग टाइप करा, Enter दाबा. स्टॉक, बॅच आणि एक्स्पायरी आपोआप निवडली जाते."
+   },
+   "steps": [
+    {
+     "en": "Customer name is optional — leave it empty for a counter sale. A new name typed here is saved with the bill.",
+     "mr": "ग्राहकाचं नाव ऐच्छिक — काउंटर सेलसाठी रिकामं ठेवा. इथे टाइप केलेलं नवीन नाव बिलासोबत सेव्ह होतं."
+    },
+    {
+     "en": "Previous Due shows the customer's old udhari as soon as the name is picked.",
+     "mr": "नाव निवडताच Previous Due मध्ये ग्राहकाची जुनी उधारी दिसते."
+    },
+    {
+     "en": "Quantity is in tablets or strips as the shop prefers; the pack size is shown on the line.",
+     "mr": "नग गोळ्यांमध्ये किंवा स्ट्रिपमध्ये, दुकानाला हवं तसं; पॅक साइज ओळीवर दिसतो."
+    },
+    {
+     "en": "F5 saves. F7 and F8 save and print on two different paper sizes (for example A5 and A6).",
+     "mr": "F5 सेव्ह करतं. F7 आणि F8 सेव्ह करून दोन वेगळ्या कागदांवर प्रिंट करतात (उदा. A5 आणि A6)."
+    },
+    {
+     "en": "Several bills can stay open in tabs — one customer waits while another pays.",
+     "mr": "अनेक बिलं टॅबमध्ये उघडी राहू शकतात — एक ग्राहक थांबतो, दुसरा पैसे देतो."
+    }
+   ],
+   "sell": {
+    "en": "A ten-line bill takes under a minute, with the keyboard only. Udhari is on the bill, not in a separate diary.",
+    "mr": "दहा ओळींचं बिल एका मिनिटात, फक्त कीबोर्डवर. उधारी बिलावरच — वेगळ्या वहीत नाही."
+   },
+   "pitch": {
+    "en": "Make one bill in front of them with three medicines and a credit customer. Count the seconds out loud. Then press F7 and show the print preview.",
+    "mr": "त्यांच्यासमोर तीन औषधं आणि एका उधारीच्या ग्राहकासह एक बिल बनवा. सेकंद मोठ्याने मोजा. मग F7 दाबून प्रिंट प्रिव्ह्यू दाखवा."
+   }
+  },
+  {
+   "id": "sales_batch",
+   "kind": "two",
+   "shots": [
+    "batch_picker_c.png",
+    "sales_schedule_c.png"
+   ],
+   "title": {
+    "en": "Sales — batch choice, expiry and schedule safety",
+    "mr": "सेल्स — बॅच निवड, एक्स्पायरी आणि शेड्यूलची काळजी"
+   },
+   "what": {
+    "en": "When a medicine has more than one batch, the picker lists them with expiry and stock, oldest first. Expired batches never reach a bill. Schedule H and H1 medicines carry their mark on the line so the register fills itself.",
+    "mr": "एका औषधाचे एकापेक्षा जास्त बॅच असतील तर पिकर ते एक्स्पायरी आणि स्टॉकसह दाखवतो, जुना बॅच आधी. एक्स्पायर्ड बॅच कधीही बिलात येत नाही. शेड्यूल H आणि H1 औषधांवर ओळीतच खूण असते, त्यामुळे रजिस्टर आपोआप भरतं."
+   },
+   "steps": [
+    {
+     "en": "Enter picks the suggested batch; arrow keys choose another.",
+     "mr": "Enter ने सुचवलेला बॅच निवडला जातो; बाण कीने दुसरा."
+    },
+    {
+     "en": "A medicine expiring this month can be hidden from the sales list by a setting.",
+     "mr": "या महिन्यात एक्स्पायर होणारं औषध सेटिंगने सेल्स यादीतून लपवता येतं."
+    },
+    {
+     "en": "If a cheaper rate exists for the same medicine, the app shows it before the line is added.",
+     "mr": "त्याच औषधाचा स्वस्त रेट असेल तर ओळ जोडण्याआधी अ‍ॅप दाखवतं."
+    },
+    {
+     "en": "For a schedule H/H1 medicine the app stops with \"Doctor Required\" until a doctor is picked (second picture). The line then shows its H mark.",
+     "mr": "शेड्यूल H/H1 औषधासाठी डॉक्टर निवडेपर्यंत अ‍ॅप \"Doctor Required\" म्हणून थांबतं (दुसरं चित्र). मग ओळीवर H खूण दिसते."
+    }
+   ],
+   "sell": {
+    "en": "No expired strip goes over the counter by mistake, and the H1 register is ready for inspection without extra writing.",
+    "mr": "चुकूनही एक्स्पायर्ड स्ट्रिप काउंटरवरून जात नाही, आणि H1 रजिस्टर वेगळं न लिहिता तपासणीसाठी तयार."
+   },
+   "pitch": {
+    "en": "Ask how they keep the H1 register today. Then show the schedule mark on a bill line and the register report on the drug-inspector page.",
+    "mr": "आज H1 रजिस्टर कसं ठेवता ते विचारा. मग बिलाच्या ओळीवरची शेड्यूल खूण आणि ड्रग-इन्स्पेक्टर पानावरचा रजिस्टर रिपोर्ट दाखवा."
+   },
+   "stack": true
+  },
+  {
+   "id": "bill_print",
+   "kind": "two",
+   "shots": [
+    "bill_a5.png",
+    "bill_slip.png"
+   ],
+   "title": {
+    "en": "The printed bill",
+    "mr": "छापलेलं बिल"
+   },
+   "what": {
+    "en": "The shop chooses its bill style once: GST tax invoice on A4 or A5, a small A6 slip, or a dot-matrix slip for continuous paper. Shop name, DL numbers, GSTIN, logo, UPI QR and footer lines come from settings. Udhari lines (previous due, this bill, total due) print on credit bills.",
+    "mr": "दुकान बिलाची पद्धत एकदाच निवडतं: A4 किंवा A5 वर GST टॅक्स इनव्हॉइस, छोटी A6 स्लिप, किंवा सलग कागदासाठी डॉट-मॅट्रिक्स स्लिप. दुकानाचं नाव, DL नंबर, GSTIN, लोगो, UPI QR आणि खालच्या ओळी सेटिंगमधून येतात. उधारीच्या बिलावर जुनी बाकी, हे बिल आणि एकूण बाकी छापली जाते."
+   },
+   "steps": [
+    {
+     "en": "Works with laser, inkjet, thermal and dot-matrix printers; two printers can be set for the two print buttons.",
+     "mr": "लेझर, इंकजेट, थर्मल आणि डॉट-मॅट्रिक्स प्रिंटरवर चालतं; दोन प्रिंट बटणांसाठी दोन प्रिंटर ठेवता येतात."
+    },
+    {
+     "en": "Reprint any old bill from Sales History; Print All prints a whole day or month.",
+     "mr": "Sales History मधून कोणतंही जुनं बिल पुन्हा छापा; Print All ने पूर्ण दिवस किंवा महिना."
+    },
+    {
+     "en": "Save as PDF and send on WhatsApp from the same buttons.",
+     "mr": "त्याच बटणांनी PDF सेव्ह करून WhatsApp वर पाठवा."
+    }
+   ],
+   "sell": {
+    "en": "The bill looks like the shop's own bill, on the paper the shop already buys.",
+    "mr": "बिल दुकानाचं स्वतःचं वाटतं, दुकान आधीच घेत असलेल्या कागदावर."
+   },
+   "pitch": {
+    "en": "Carry printed samples of A5, A6 and the dot-matrix slip. Ask which printer they have before you promise a layout.",
+    "mr": "A5, A6 आणि डॉट-मॅट्रिक्स स्लिपचे छापलेले नमुने सोबत ठेवा. लेआउटचं वचन देण्याआधी त्यांचा प्रिंटर कोणता ते विचारा."
+   },
+   "cols": true
+  },
+  {
+   "id": "sales_history",
+   "kind": "screen",
+   "shot": "sales_history.png",
+   "title": {
+    "en": "Sales History — every bill, every due",
+    "mr": "सेल्स हिस्ट्री — प्रत्येक बिल, प्रत्येक बाकी"
+   },
+   "what": {
+    "en": "All bills with date, customer, doctor, amount, paid and due. Filter by date, financial year, customer, due-only or schedule. Open, edit, reprint, delete, or take a payment against a bill from here.",
+    "mr": "सर्व बिलं तारीख, ग्राहक, डॉक्टर, रक्कम, जमा आणि बाकीसह. तारीख, आर्थिक वर्ष, ग्राहक, फक्त बाकी किंवा शेड्यूलने फिल्टर. इथूनच बिल उघडा, दुरुस्त करा, पुन्हा छापा, डिलीट करा किंवा बिलावर पेमेंट घ्या."
+   },
+   "steps": [
+    {
+     "en": "Due filter shows only unpaid bills — the udhari list for the evening.",
+     "mr": "Due फिल्टर फक्त न भरलेली बिलं दाखवतो — संध्याकाळची उधारीची यादी."
+    },
+    {
+     "en": "Double-click a bill to see its lines; Edit Bill opens it for correction (stock is adjusted).",
+     "mr": "बिलावर डबल-क्लिक करून ओळी पाहा; Edit Bill ने दुरुस्ती (स्टॉक आपोआप जुळवला जातो)."
+    },
+    {
+     "en": "Export: sales register, daily / monthly summary, customer due report, doctor-wise, payment-mode report — CSV, Excel or PDF.",
+     "mr": "एक्स्पोर्ट: सेल्स रजिस्टर, रोजचा / महिन्याचा सारांश, ग्राहक बाकी रिपोर्ट, डॉक्टरप्रमाणे, पेमेंट-मोड रिपोर्ट — CSV, Excel किंवा PDF."
+    },
+    {
+     "en": "The bill series continues across PC and phone, so numbers never clash.",
+     "mr": "बिल नंबरची मालिका PC आणि फोनवर एकच — नंबर कधी टक्कर खात नाहीत."
+    }
+   ],
+   "sell": {
+    "en": "A customer disputes a bill from March? It is on screen in five seconds, with its print.",
+    "mr": "मार्चच्या बिलावर ग्राहक वाद घालतोय? पाच सेकंदात ते स्क्रीनवर, प्रिंटसह."
+   },
+   "pitch": {
+    "en": "Filter by one customer and show the running due. Owners who keep a paper udhari diary feel this one.",
+    "mr": "एका ग्राहकाने फिल्टर करून चालू बाकी दाखवा. कागदी उधारीची वही ठेवणाऱ्या मालकांना हे लगेच पटतं."
+   }
+  },
+  {
+   "id": "bill_details",
+   "kind": "screen",
+   "shot": "bill_details.png",
+   "title": {
+    "en": "Bill details and payment from history",
+    "mr": "बिलाचा तपशील आणि हिस्ट्रीतून पेमेंट"
+   },
+   "what": {
+    "en": "One bill opened from history: lines with batch, expiry, rate, discount and GST, the payment split and what is still due. A part or full payment can be taken right here and the customer's due updates everywhere.",
+    "mr": "हिस्ट्रीतून उघडलेलं एक बिल: बॅच, एक्स्पायरी, रेट, डिस्काउंट आणि GST सह ओळी, पेमेंटची विभागणी आणि अजून किती बाकी. इथेच अर्धं किंवा पूर्ण पेमेंट घेता येतं आणि ग्राहकाची बाकी सगळीकडे बदलते."
+   },
+   "steps": [
+    {
+     "en": "Pay Bill: enter cash and online amounts; the receipt prints if wanted.",
+     "mr": "Pay Bill: कॅश आणि ऑनलाइन रक्कम टाका; हवी असल्यास पावती छापा."
+    },
+    {
+     "en": "Return from here: pick the lines coming back, stock is restored and credit is recorded.",
+     "mr": "इथूनच रिटर्न: परत आलेल्या ओळी निवडा, स्टॉक परत होतो आणि क्रेडिट नोंदलं जातं."
+    },
+    {
+     "en": "Every change keeps who, when and what was changed.",
+     "mr": "प्रत्येक बदलाची नोंद — कोणी, केव्हा, काय बदललं."
+    }
+   ],
+   "sell": {
+    "en": "Udhari is collected against bills, so the owner always knows which bill is still open.",
+    "mr": "उधारी बिलाप्रमाणे वसूल होते — कोणतं बिल अजून बाकी आहे हे मालकाला नेहमी माहीत."
+   },
+   "pitch": {
+    "en": "Take a ₹200 part payment on the demo bill and show the due drop on the Home dashboard.",
+    "mr": "डेमो बिलावर ₹२०० चं अर्धं पेमेंट घ्या आणि होम डॅशबोर्डवर बाकी कमी झालेली दाखवा."
+   }
+  },
+  {
+   "id": "purchase",
+   "kind": "screen",
+   "shot": "purchase_bill.png",
+   "title": {
+    "en": "Purchase — supplier bill entry",
+    "mr": "परचेस — सप्लायरचं बिल भरणं"
+   },
+   "what": {
+    "en": "Enter the distributor's bill line by line: medicine, batch, expiry, quantity, free, rate, MRP, GST and discount. Type a medicine name and the master list fills pack, HSN, GST and schedule. Save, and the stock is in the shop.",
+    "mr": "डिस्ट्रिब्युटरचं बिल ओळीने भरा: औषध, बॅच, एक्स्पायरी, नग, फ्री, रेट, MRP, GST आणि डिस्काउंट. औषधाचं नाव टाइप करताच मास्टर यादीतून पॅक, HSN, GST आणि शेड्यूल भरतं. सेव्ह करा, स्टॉक दुकानात."
+   },
+   "steps": [
+    {
+     "en": "A new supplier is typed on the same screen; GSTIN and DL numbers are kept for the invoice.",
+     "mr": "नवीन सप्लायर त्याच स्क्रीनवर टाइप करा; GSTIN आणि DL नंबर इनव्हॉइससाठी ठेवले जातात."
+    },
+    {
+     "en": "Last purchase rate and MRP for that medicine appear as you type — a wrong rate is caught at once.",
+     "mr": "टाइप करताना त्या औषधाचा मागचा खरेदी रेट आणि MRP दिसतो — चुकीचा रेट लगेच लक्षात येतो."
+    },
+    {
+     "en": "Boxes the shop never fills (scheme, HSN, content) can be hidden shop-wide.",
+     "mr": "दुकान कधीच न भरणारे बॉक्स (स्कीम, HSN, कंटेंट) दुकानभर लपवता येतात."
+    },
+    {
+     "en": "Paid amount and due are recorded with the bill; the rest goes to supplier payments.",
+     "mr": "दिलेली रक्कम आणि बाकी बिलासोबत नोंदते; उरलेलं सप्लायर पेमेंटमध्ये."
+    }
+   ],
+   "sell": {
+    "en": "A 20-line distributor bill goes in without looking anything up, and the sale rate is correct the same day.",
+    "mr": "२० ओळींचं डिस्ट्रिब्युटरचं बिल काहीही शोधावं न लागता भरतं, आणि त्याच दिवशी विक्रीचा रेट बरोबर."
+   },
+   "pitch": {
+    "en": "Type 'augm' and let them watch the line fill itself. Then show the last-rate hint.",
+    "mr": "'augm' टाइप करा आणि ओळ आपोआप भरताना त्यांना पाहू द्या. मग मागच्या रेटची सूचना दाखवा."
+   }
+  },
+  {
+   "id": "import_bill",
+   "kind": "two",
+   "stack": true,
+   "shots": [
+    "purchase_import_c.png",
+    "settings_import_c.png"
+   ],
+   "title": {
+    "en": "Purchase — import a supplier bill from PDF, Excel or photo",
+    "mr": "खरेदी — सप्लायरचं बिल PDF, Excel किंवा फोटोने आत घ्या"
+   },
+   "what": {
+    "en": "Import Bill (Shift+F2) on the Purchase page takes the supplier's PDF or Excel bill, or a photo of a paper bill, and fills the whole purchase: supplier, bill number, date, every medicine line with batch, expiry, MRP, rate, discount and GST. The shop checks the lines and saves.",
+    "mr": "खरेदी पानावरचं Import Bill (Shift+F2) सप्लायरचं PDF/Excel बिल किंवा कागदी बिलाचा फोटो घेतं आणि पूर्ण खरेदी भरतं: सप्लायर, बिल नंबर, तारीख, प्रत्येक औषधाची ओळ बॅच, एक्स्पायरी, MRP, रेट, डिस्काउंट, GST सह. दुकान ओळी तपासून सेव्ह करतं."
+   },
+   "steps": [
+    {
+     "en": "PDF, CSV and Excel bills are read on the PC itself, no internet needed. Most distributor software emails such a PDF.",
+     "mr": "PDF, CSV, Excel बिलं PC वरच वाचली जातात, इंटरनेट लागत नाही. बहुतेक डिस्ट्रिब्युटर सॉफ्टवेअर असं PDF ईमेल करतात."
+    },
+    {
+     "en": "A photo of a paper bill (JPG/PNG from the phone) is read by the cloud: turn on 'Enable bill photo reading' in Settings → Import. Needs internet and the cloud pack.",
+     "mr": "कागदी बिलाचा फोटो (फोनमधला JPG/PNG) क्लाउड वाचतं: Settings → Import मध्ये 'Enable bill photo reading' चालू करा. इंटरनेट आणि क्लाउड पॅक लागतो."
+    },
+    {
+     "en": "New medicines get created from the master list; a line the reader was unsure of is flagged for a check.",
+     "mr": "नवीन औषधं मास्टर यादीतून तयार होतात; वाचकाला खात्री नसलेली ओळ तपासण्यासाठी खूण होते."
+    },
+    {
+     "en": "A 40-line bill that took 25 minutes to type takes about 2 minutes to check.",
+     "mr": "टाइप करायला २५ मिनिटं लागणारं ४० ओळींचं बिल तपासायला सुमारे २ मिनिटं."
+    }
+   ],
+   "sell": {
+    "en": "Purchase entry is the job every shop hates and postpones; this is the feature that makes the stock figures true.",
+    "mr": "खरेदी नोंद हे प्रत्येक दुकानाला नको असलेलं, पुढे ढकललं जाणारं काम; हेच फीचर स्टॉकचे आकडे खरे ठेवतं."
+   },
+   "pitch": {
+    "en": "Ask for one of their supplier PDFs on WhatsApp and import it in front of them. The lines appearing by themselves is the best 30 seconds of the demo.",
+    "mr": "त्यांच्या एखाद्या सप्लायरचं PDF WhatsApp वर मागा आणि त्यांच्यासमोर इम्पोर्ट करा. ओळी आपोआप येतात हे डेमोतले सर्वोत्तम ३० सेकंद."
+   }
+  },
+  {
+   "id": "purchase_history",
+   "kind": "screen",
+   "shot": "purchase_history.png",
+   "title": {
+    "en": "Purchase History — supplier bills and dues",
+    "mr": "परचेस हिस्ट्री — सप्लायरची बिलं आणि बाकी"
+   },
+   "what": {
+    "en": "All supplier bills with amount, paid at entry, paid later, and status (due / paid / credit). Filter by supplier, date, financial year or schedule. Edit a bill, delete it, or export the GST purchase report for the accountant.",
+    "mr": "सप्लायरची सर्व बिलं — रक्कम, भरताना दिलेले, नंतर दिलेले आणि स्थिती (बाकी / भरलेलं / क्रेडिट). सप्लायर, तारीख, आर्थिक वर्ष किंवा शेड्यूलने फिल्टर. बिल दुरुस्त करा, डिलीट करा किंवा CA साठी GST परचेस रिपोर्ट एक्स्पोर्ट करा."
+   },
+   "steps": [
+    {
+     "en": "Supplier Due report shows what the shop owes each distributor today.",
+     "mr": "Supplier Due रिपोर्ट — आज प्रत्येक डिस्ट्रिब्युटरला किती देणं आहे."
+    },
+    {
+     "en": "Editing an old bill corrects stock and dues together.",
+     "mr": "जुनं बिल दुरुस्त केलं की स्टॉक आणि बाकी एकत्र दुरुस्त होतात."
+    },
+    {
+     "en": "Purchase Register and Monthly Summary export to Excel.",
+     "mr": "परचेस रजिस्टर आणि मासिक सारांश Excel मध्ये."
+    }
+   ],
+   "sell": {
+    "en": "The accountant gets the purchase register in Excel in one click — no more carrying bill files.",
+    "mr": "CA ला परचेस रजिस्टर एका क्लिकमध्ये Excel मध्ये — बिलांच्या फायली न्यायची गरज नाही."
+   },
+   "pitch": {
+    "en": "Ask what they send the CA each month and how. Then export the GST purchase report in front of them.",
+    "mr": "दर महिन्याला CA ला काय आणि कसं पाठवता ते विचारा. मग त्यांच्यासमोर GST परचेस रिपोर्ट एक्स्पोर्ट करा."
+   }
+  },
+  {
+   "id": "inventory",
+   "kind": "screen",
+   "shot": "inventory.png",
+   "title": {
+    "en": "Inventory — stock, batches, expiry",
+    "mr": "इन्व्हेंटरी — स्टॉक, बॅच, एक्स्पायरी"
+   },
+   "what": {
+    "en": "Every medicine with every batch: quantity, MRP, rate, expiry, schedule, rack. Filters work as you type: low stock, out of stock, near expiry, expired, by schedule or type. Colours mark what needs attention.",
+    "mr": "प्रत्येक औषध प्रत्येक बॅचसह: नग, MRP, रेट, एक्स्पायरी, शेड्यूल, रॅक. टाइप करताच फिल्टर लागतात: कमी स्टॉक, संपलेला, एक्स्पायरी जवळ, एक्स्पायर्ड, शेड्यूल किंवा प्रकारानुसार. लक्ष द्यायच्या गोष्टी रंगाने दिसतात."
+   },
+   "steps": [
+    {
+     "en": "Edit a medicine: MRP, rate, schedule, pack, rack — stock recounts if the type changes.",
+     "mr": "औषध दुरुस्त करा: MRP, रेट, शेड्यूल, पॅक, रॅक — प्रकार बदलला तर स्टॉक पुन्हा मोजला जातो."
+    },
+    {
+     "en": "Merge duplicate names (same medicine typed two ways) into one.",
+     "mr": "दोन पद्धतीने टाइप झालेलं एकच औषध एकत्र करा."
+    },
+    {
+     "en": "Master check compares the shop's list with the national master and fixes MRP and pack.",
+     "mr": "मास्टर चेक दुकानाची यादी राष्ट्रीय मास्टरशी ताडून MRP आणि पॅक दुरुस्त करतो."
+    },
+    {
+     "en": "Export stock statement, near-expiry list, expired list, schedule-wise stock.",
+     "mr": "एक्स्पोर्ट: स्टॉक स्टेटमेंट, एक्स्पायरी जवळची यादी, एक्स्पायर्ड यादी, शेड्यूलप्रमाणे स्टॉक."
+    }
+   ],
+   "sell": {
+    "en": "The owner knows stock value and what is about to expire without walking the racks.",
+    "mr": "रॅकमध्ये न फिरता मालकाला स्टॉकची किंमत आणि काय एक्स्पायर होणार आहे ते माहीत."
+   },
+   "pitch": {
+    "en": "Click Near Expiry. Say: 'This is money on your rack that becomes zero in 60 days. The app tells you in time to return it.'",
+    "mr": "Near Expiry वर क्लिक करा. म्हणा: 'हे तुमच्या रॅकवरचे पैसे ६० दिवसांत शून्य होणार. अ‍ॅप वेळेत सांगतं म्हणजे परत करता येतं.'"
+   }
+  },
+  {
+   "id": "inventory_expiry",
+   "kind": "two",
+   "shots": [
+    "inventory_expired.png",
+    "medicine_edit_c.png"
+   ],
+   "title": {
+    "en": "Expired stock and medicine details",
+    "mr": "एक्स्पायर्ड स्टॉक आणि औषधाचा तपशील"
+   },
+   "what": {
+    "en": "The expired filter lists batches past their date with quantity and value. Each row can be returned to its supplier or written off, one by one or in bulk. The edit window shows the medicine's full record: batches, purchases, sales, schedule.",
+    "mr": "एक्स्पायर्ड फिल्टरमध्ये तारीख उलटलेले बॅच नग आणि किमतीसह. प्रत्येक ओळ सप्लायरला परत करता येते किंवा राइट-ऑफ, एकेक किंवा एकदम. एडिट विंडोत औषधाची पूर्ण नोंद: बॅच, खरेदी, विक्री, शेड्यूल."
+   },
+   "steps": [
+    {
+     "en": "Delete on an expired row = write-off with a record; stock goes to zero, history stays.",
+     "mr": "एक्स्पायर्ड ओळीवर Delete = नोंदीसह राइट-ऑफ; स्टॉक शून्य, हिस्ट्री कायम."
+    },
+    {
+     "en": "Return action pre-fills the purchase-return page with the supplier of that batch.",
+     "mr": "Return ने त्या बॅचच्या सप्लायरसह परचेस-रिटर्न पान आपोआप भरतं."
+    }
+   ],
+   "sell": {
+    "en": "Expired stock is returned in time instead of being found during inspection.",
+    "mr": "एक्स्पायर्ड माल तपासणीत सापडण्याऐवजी वेळेत परत जातो."
+   },
+   "pitch": {
+    "en": "Ask how much expired stock they wrote off last year. Most say 'don't know'. That is the pitch.",
+    "mr": "गेल्या वर्षी किती एक्स्पायर्ड माल वाया गेला ते विचारा. बहुतेक 'माहीत नाही' म्हणतात. तीच विक्रीची संधी."
+   },
+   "cols": true
+  },
+  {
+   "id": "returns",
+   "kind": "screen",
+   "shot": "returns.png",
+   "title": {
+    "en": "Returns — sales, purchase, write-off",
+    "mr": "रिटर्न — सेल्स, परचेस, राइट-ऑफ"
+   },
+   "what": {
+    "en": "Three jobs on one page. Sales return: find the bill, pick the lines, stock comes back and the customer gets cash or credit. Purchase return: pick the supplier bill, lines go back with a printed return slip. Write-off: expired or damaged stock, supplier-wise, with reason.",
+    "mr": "एका पानावर तीन कामं. सेल्स रिटर्न: बिल शोधा, ओळी निवडा, स्टॉक परत आणि ग्राहकाला रोख किंवा क्रेडिट. परचेस रिटर्न: सप्लायरचं बिल निवडा, ओळी छापील रिटर्न स्लिपसह परत. राइट-ऑफ: एक्स्पायर्ड किंवा खराब माल, सप्लायरप्रमाणे, कारणासह."
+   },
+   "steps": [
+    {
+     "en": "Find a bill by number, customer or medicine name.",
+     "mr": "बिल नंबर, ग्राहक किंवा औषधाच्या नावाने बिल शोधा."
+    },
+    {
+     "en": "Return credit can stay on the customer's account and be used on the next bill.",
+     "mr": "रिटर्नचं क्रेडिट ग्राहकाच्या खात्यावर राहून पुढच्या बिलात वापरता येतं."
+    },
+    {
+     "en": "Supplier returns reduce the supplier's due automatically.",
+     "mr": "सप्लायर रिटर्नने सप्लायरची बाकी आपोआप कमी होते."
+    }
+   ],
+   "sell": {
+    "en": "Returns are the place most software gets messy; here stock, cash and dues all move together.",
+    "mr": "रिटर्नमध्येच बहुतेक सॉफ्टवेअर गोंधळतात; इथे स्टॉक, रोख आणि बाकी एकत्र हलतात."
+   },
+   "pitch": {
+    "en": "Return one strip from the demo bill and show the stock count go up on Inventory.",
+    "mr": "डेमो बिलातून एक स्ट्रिप रिटर्न करा आणि इन्व्हेंटरीत स्टॉक वाढलेला दाखवा."
+   }
+  },
+  {
+   "id": "payments",
+   "kind": "screen",
+   "shot": "payments.png",
+   "title": {
+    "en": "Payments — customer udhari and supplier dues",
+    "mr": "पेमेंट — ग्राहकांची उधारी आणि सप्लायरची बाकी"
+   },
+   "what": {
+    "en": "Take money from a customer against their open bills, or pay a supplier against theirs. Cash, UPI, cheque, NEFT — with reference and date. Payments settle the oldest bill first, and the history below can be opened, edited or printed as a receipt.",
+    "mr": "ग्राहकाकडून त्याच्या उघड्या बिलांवर पैसे घ्या, किंवा सप्लायरला त्याच्या बिलांवर द्या. कॅश, UPI, चेक, NEFT — संदर्भ आणि तारखेसह. पेमेंट आधी सर्वात जुनं बिल मिटवतं; खालची हिस्ट्री उघडता, दुरुस्त करता किंवा पावती म्हणून छापता येते."
+   },
+   "steps": [
+    {
+     "en": "Pick the customer: the outstanding due shows; type the amount; F5.",
+     "mr": "ग्राहक निवडा: बाकी दिसते; रक्कम टाका; F5."
+    },
+    {
+     "en": "The same payment appears on the phone app and in the customer's ledger.",
+     "mr": "तेच पेमेंट फोन अ‍ॅपवर आणि ग्राहकाच्या खातेवहीत दिसतं."
+    },
+    {
+     "en": "A UPI QR for the shop prints on the bill so customers can pay udhari by scanning.",
+     "mr": "दुकानाचा UPI QR बिलावर छापला जातो, ग्राहक स्कॅन करून उधारी भरू शकतात."
+    }
+   ],
+   "sell": {
+    "en": "Udhari collection stops depending on memory and a diary.",
+    "mr": "उधारीची वसुली लक्षात ठेवण्यावर आणि वहीवर अवलंबून राहत नाही."
+   },
+   "pitch": {
+    "en": "Ask: 'How much udhari is out in the market right now?' Then open the customer due report and say the app answers that daily.",
+    "mr": "विचारा: 'आत्ता बाजारात किती उधारी आहे?' मग ग्राहक बाकी रिपोर्ट उघडून सांगा, अ‍ॅप हे रोज सांगतं."
+   }
+  },
+  {
+   "id": "ledger",
+   "kind": "two",
+   "shots": [
+    "ledger.png",
+    "contacts.png"
+   ],
+   "title": {
+    "en": "Ledger and Contacts",
+    "mr": "खातेवही आणि संपर्क"
+   },
+   "what": {
+    "en": "Ledger: a running statement for any customer or supplier — bills, returns, payments, balance — for any date range, printable. Contacts: customers, doctors, villages and suppliers, with dues, phone numbers and GST details, exportable to Excel.",
+    "mr": "खातेवही: कोणत्याही ग्राहकाचं किंवा सप्लायरचं चालू स्टेटमेंट — बिलं, रिटर्न, पेमेंट, शिल्लक — कोणत्याही कालावधीसाठी, छापता येतं. संपर्क: ग्राहक, डॉक्टर, गावं आणि सप्लायर, बाकी, फोन नंबर आणि GST तपशीलासह, Excel मध्ये."
+   },
+   "steps": [
+    {
+     "en": "A supplier statement from the ledger settles disputes about what was paid.",
+     "mr": "खातेवहीतलं सप्लायर स्टेटमेंट 'किती दिले' चे वाद मिटवतं."
+    },
+    {
+     "en": "Villages help find a customer when two share a name.",
+     "mr": "एकाच नावाचे दोन ग्राहक असतील तर गाव ओळख पटवतं."
+    },
+    {
+     "en": "Doctor list feeds the doctor-wise sales and margin reports.",
+     "mr": "डॉक्टरांची यादी डॉक्टरप्रमाणे विक्री आणि मार्जिन रिपोर्टला पुरवते."
+    }
+   ],
+   "sell": {
+    "en": "A customer's whole year in one statement, printed in ten seconds.",
+    "mr": "ग्राहकाचं पूर्ण वर्ष एका स्टेटमेंटमध्ये, दहा सेकंदात छापलेलं."
+   },
+   "pitch": {
+    "en": "Print a one-page customer ledger on the demo and hand it to them.",
+    "mr": "डेमोत एका पानाची ग्राहक खातेवही छापून त्यांच्या हातात द्या."
+   }
+  },
+  {
+   "id": "alerts",
+   "kind": "two",
+   "title": {
+    "en": "Alerts — low stock, out of stock, expiry",
+    "mr": "अलर्ट — कमी स्टॉक, संपलेला, एक्स्पायरी"
+   },
+   "what": {
+    "en": "One board with the medicines that need action: below minimum, finished, near expiry, expired. Each list exports or jumps to reorder or returns. The same alerts pop up when the app opens, with snooze.",
+    "mr": "कृती लागणाऱ्या औषधांचा एक फलक: किमानपेक्षा कमी, संपलेली, एक्स्पायरी जवळ, एक्स्पायर्ड. प्रत्येक यादी एक्स्पोर्ट होते किंवा रीऑर्डर / रिटर्नकडे नेते. अ‍ॅप उघडताना हेच अलर्ट स्नूझसह दिसतात."
+   },
+   "steps": [
+    {
+     "en": "Minimum stock per medicine type is set once in Settings → Reorder.",
+     "mr": "प्रत्येक औषध प्रकाराचा किमान स्टॉक Settings → Reorder मध्ये एकदाच."
+    },
+    {
+     "en": "Near-expiry window (for example 90 days) is the shop's choice.",
+     "mr": "एक्स्पायरी जवळ म्हणजे किती दिवस (उदा. ९० दिवस) हे दुकान ठरवतं."
+    },
+    {
+     "en": "The reorder list can be built supplier-wise from these alerts.",
+     "mr": "या अलर्टमधून सप्लायरप्रमाणे ऑर्डरची यादी बनवता येते."
+    }
+   ],
+   "sell": {
+    "en": "The shop stops losing a sale because a fast-moving item quietly ran out.",
+    "mr": "चालणारं औषध गुपचूप संपल्यामुळे विक्री बुडणं थांबतं."
+   },
+   "pitch": {
+    "en": "Ask which three medicines ran out last week without anyone noticing. Then show the Out of Stock tab.",
+    "mr": "गेल्या आठवड्यात कुणाच्याही लक्षात न येता कोणती तीन औषधं संपली ते विचारा. मग Out of Stock टॅब दाखवा."
+   },
+   "shots": [
+    "startup_alerts_c.png",
+    "alerts.png"
+   ]
+  },
+  {
+   "id": "gst",
+   "kind": "screen",
+   "shot": "gst_reports.png",
+   "title": {
+    "en": "GST reports — GSTR-1, GSTR-3B, HSN",
+    "mr": "GST रिपोर्ट — GSTR-1, GSTR-3B, HSN"
+   },
+   "what": {
+    "en": "Sales and purchase GST for any month or quarter, exactly as printed on the bills: B2B and B2C split, rate-wise tax, HSN summary, credit notes from returns. Export to Excel for the CA or for the portal.",
+    "mr": "कोणत्याही महिन्याचा किंवा तिमाहीचा विक्री आणि खरेदी GST, बिलांवर छापला तसाच: B2B आणि B2C विभागणी, दराप्रमाणे कर, HSN सारांश, रिटर्नच्या क्रेडिट नोट्स. CA साठी किंवा पोर्टलसाठी Excel मध्ये."
+   },
+   "steps": [
+    {
+     "en": "Pick the period, pick the report, Export.",
+     "mr": "कालावधी निवडा, रिपोर्ट निवडा, Export."
+    },
+    {
+     "en": "Customer GSTIN typed on a bill moves that bill to B2B automatically.",
+     "mr": "बिलावर ग्राहकाचा GSTIN टाकला की ते बिल आपोआप B2B मध्ये."
+    },
+    {
+     "en": "Composition shops get the sales-only summary they need.",
+     "mr": "कॉम्पोझिशन दुकानांना लागणारा फक्त-विक्री सारांश मिळतो."
+    }
+   ],
+   "sell": {
+    "en": "Monthly GST work becomes one export instead of a day with the bill file.",
+    "mr": "महिन्याचं GST काम बिलांच्या फाइलसोबतचा एक दिवस न राहता एक एक्स्पोर्ट होतं."
+   },
+   "pitch": {
+    "en": "Ask what the CA charges for data entry. The export removes that entry.",
+    "mr": "CA डेटा एंट्रीसाठी किती घेतो ते विचारा. हा एक्स्पोर्ट ती एंट्री संपवतो."
+   }
+  },
+  {
+   "id": "inspector",
+   "kind": "screen",
+   "shot": "drug_inspector.png",
+   "title": {
+    "en": "Schedule register and drug-inspector stock register",
+    "mr": "शेड्यूल रजिस्टर आणि ड्रग-इन्स्पेक्टर स्टॉक रजिस्टर"
+   },
+   "what": {
+    "en": "The registers an inspection asks for, built from the bills already made: schedule H / H1 sales with doctor and patient, and the medicine stock register (opening, purchased, sold, returned, closing) for any period and any batch. Print or export.",
+    "mr": "तपासणीत मागितली जाणारी रजिस्टर, आधीच बनलेल्या बिलांमधून: डॉक्टर आणि पेशंटसह शेड्यूल H / H1 विक्री, आणि कोणत्याही कालावधी व बॅचसाठी औषध स्टॉक रजिस्टर (सुरुवात, खरेदी, विक्री, रिटर्न, शिल्लक). छापा किंवा एक्स्पोर्ट करा."
+   },
+   "steps": [
+    {
+     "en": "Schedule report: choose period and schedules (H, H1, X), export or print.",
+     "mr": "शेड्यूल रिपोर्ट: कालावधी आणि शेड्यूल (H, H1, X) निवडा, एक्स्पोर्ट किंवा प्रिंट."
+    },
+    {
+     "en": "Stock register: pick medicines or all, pick a batch if asked, one register per medicine.",
+     "mr": "स्टॉक रजिस्टर: औषधं किंवा सर्व निवडा, विचारलं तर बॅच निवडा, प्रत्येक औषधाचं एक रजिस्टर."
+    },
+    {
+     "en": "Dot-matrix and standard print layouts are both available.",
+     "mr": "डॉट-मॅट्रिक्स आणि साधा, दोन्ही प्रिंट लेआउट."
+    }
+   ],
+   "sell": {
+    "en": "An inspection visit is a print job, not a night of writing registers.",
+    "mr": "तपासणीचा दौरा म्हणजे एक प्रिंट, रजिस्टर लिहिण्याची रात्र नाही."
+   },
+   "pitch": {
+    "en": "This page alone closes many sales in towns where inspections are frequent. Print the H1 register for the demo month and give it to them.",
+    "mr": "जिथे तपासण्या वारंवार होतात तिथे हे एक पान अनेक विक्री पूर्ण करतं. डेमो महिन्याचं H1 रजिस्टर छापून त्यांना द्या."
+   }
+  },
+  {
+   "id": "doctor_margin",
+   "kind": "screen",
+   "shot": "doctor_margin.png",
+   "title": {
+    "en": "Doctor-wise sales and margin",
+    "mr": "डॉक्टरप्रमाणे विक्री आणि मार्जिन"
+   },
+   "what": {
+    "en": "For each doctor: bills, sales value, cost and margin for a period, bill-wise or medicine-wise, with injections and excluded items handled by the shop's own rules. Reports can be saved and compared month to month.",
+    "mr": "प्रत्येक डॉक्टरसाठी: कालावधीतली बिलं, विक्री, खर्च आणि मार्जिन, बिलाप्रमाणे किंवा औषधाप्रमाणे, इंजेक्शन आणि वगळलेली औषधं दुकानाच्या स्वतःच्या नियमांनुसार. रिपोर्ट सेव्ह करून महिन्या-महिन्याची तुलना करता येते."
+   },
+   "steps": [
+    {
+     "en": "Pick doctor(s) and period; choose bill-wise or product-wise.",
+     "mr": "डॉक्टर आणि कालावधी निवडा; बिलाप्रमाणे की औषधाप्रमाणे ते ठरवा."
+    },
+    {
+     "en": "Rules: which medicines to leave out, how to treat injections, GST in or out of cost.",
+     "mr": "नियम: कोणती औषधं वगळायची, इंजेक्शनचं काय, खर्चात GST धरायचा की नाही."
+    },
+    {
+     "en": "Export to PDF without the internal flags, ready to share.",
+     "mr": "अंतर्गत खुणांशिवाय PDF मध्ये, शेअर करायला तयार."
+    }
+   ],
+   "sell": {
+    "en": "The owner finally knows which doctor's prescriptions make money and which only make work.",
+    "mr": "कोणत्या डॉक्टरच्या चिठ्ठ्यांमध्ये पैसा आहे आणि कोणत्या फक्त काम देतात हे मालकाला शेवटी कळतं."
+   },
+   "pitch": {
+    "en": "Only raise this with owners who have doctor tie-ups. Show it as a private report for the owner, not for staff.",
+    "mr": "डॉक्टरांशी संबंध असलेल्या मालकांकडेच हा विषय काढा. हा मालकासाठीचा खासगी रिपोर्ट म्हणून दाखवा, स्टाफसाठी नाही."
+   }
+  },
+  {
+   "id": "cash",
+   "kind": "two",
+   "shots": [
+    "cash_expenses.png",
+    "accounts.png"
+   ],
+   "title": {
+    "en": "Cash & Expenses and Accounts",
+    "mr": "रोख व खर्च आणि अकाउंट्स"
+   },
+   "what": {
+    "en": "Cash & Expenses: the day's cash in from bills and payments, cash out for expenses, and the closing cash to tally with the drawer. Accounts: profit for a period from the bills' own cost and sale values, with payment-mode and party summaries.",
+    "mr": "रोख व खर्च: बिलं आणि पेमेंटमधून आलेली रोख, खर्चासाठी गेलेली रोख आणि ड्रॉवरशी जुळवायची शिल्लक. अकाउंट्स: बिलांच्या खर्च आणि विक्रीमधून कालावधीचा नफा, पेमेंट-मोड आणि पार्टीप्रमाणे सारांशासह."
+   },
+   "steps": [
+    {
+     "en": "Enter an expense with category and note; it comes off the day's cash.",
+     "mr": "खर्च प्रकार आणि नोंदीसह टाका; तो दिवसाच्या रोखीतून वजा होतो."
+    },
+    {
+     "en": "Day-end tally shows expected cash against counted cash.",
+     "mr": "दिवसअखेरचा ताळा अपेक्षित रोख आणि मोजलेली रोख दाखवतो."
+    },
+    {
+     "en": "Online works too: reports read from the shop's server copy.",
+     "mr": "ऑनलाइनही चालतं: रिपोर्ट दुकानाच्या सर्व्हर प्रतीतून वाचले जातात."
+    }
+   ],
+   "sell": {
+    "en": "The evening cash count matches, and the owner sees real profit, not turnover.",
+    "mr": "संध्याकाळची रोख जुळते, आणि मालकाला उलाढाल नव्हे तर खरा नफा दिसतो."
+   },
+   "pitch": {
+    "en": "Ask whether the drawer tallies every evening. Then show the day-end box.",
+    "mr": "रोज संध्याकाळी ड्रॉवर जुळतो का ते विचारा. मग दिवसअखेरचा बॉक्स दाखवा."
+   }
+  },
+  {
+   "id": "settings_profile",
+   "kind": "screen",
+   "shot": "settings_profile.png",
+   "title": {
+    "en": "Settings — shop profile and bill template",
+    "mr": "सेटिंग्ज — दुकानाची माहिती आणि बिलाचा साचा"
+   },
+   "what": {
+    "en": "Shop name, address, phone, GSTIN, DL numbers, FSSAI, logo and signature go here once and print on every bill. Bill Template picks the layout and paper; Bill Text Lines set the footer, declaration and (for wholesale) the discount column and customer-sign options.",
+    "mr": "दुकानाचं नाव, पत्ता, फोन, GSTIN, DL नंबर, FSSAI, लोगो आणि सही इथे एकदा भरा — प्रत्येक बिलावर छापलं जातं. Bill Template मध्ये लेआउट आणि कागद; Bill Text Lines मध्ये खालच्या ओळी, डिक्लेरेशन आणि (होलसेलसाठी) डिस्काउंट कॉलम व ग्राहक-सहीचे पर्याय."
+   },
+   "steps": [
+    {
+     "en": "Paper & Copies: paper size and copies for each of the two print buttons.",
+     "mr": "Paper & Copies: दोन्ही प्रिंट बटणांसाठी कागदाचा आकार आणि प्रती."
+    },
+    {
+     "en": "Printer Setup: which printer, test print, dot-matrix alignment test.",
+     "mr": "Printer Setup: कोणता प्रिंटर, टेस्ट प्रिंट, डॉट-मॅट्रिक्स अलाइनमेंट टेस्ट."
+    },
+    {
+     "en": "Doctor name can be made compulsory; UPI QR can be put on the bill.",
+     "mr": "डॉक्टरचं नाव सक्तीचं करता येतं; बिलावर UPI QR ठेवता येतो."
+    }
+   ],
+   "sell": {
+    "en": "Set up once in fifteen minutes; the shop never types its DL number again.",
+    "mr": "पंधरा मिनिटांत एकदा सेट करा; दुकान पुन्हा कधी DL नंबर टाइप करत नाही."
+   },
+   "pitch": {
+    "en": "This is the first screen you fill at installation. Have the shop's DL and GSTIN ready before you sit down.",
+    "mr": "इन्स्टॉलेशनच्या वेळी भरायची ही पहिली स्क्रीन. बसण्याआधी दुकानाचा DL आणि GSTIN हाताशी ठेवा."
+   }
+  },
+  {
+   "id": "settings_look",
+   "kind": "two",
+   "shots": [
+    "settings_appearance.png",
+    "settings_columns.png"
+   ],
+   "title": {
+    "en": "Settings — look, columns, shortcuts",
+    "mr": "सेटिंग्ज — दिसणं, कॉलम, शॉर्टकट"
+   },
+   "what": {
+    "en": "Theme and font size for older eyes and smaller screens; which columns show on each table; which quick actions sit on Home; row counts; medicine types and units; a full keyboard-shortcut list. Each store keeps its own settings.",
+    "mr": "मोठ्या वयाच्या डोळ्यांसाठी आणि छोट्या स्क्रीनसाठी थीम व अक्षरांचा आकार; प्रत्येक टेबलात कोणते कॉलम दिसावेत; होमवर कोणती बटणं; ओळींची संख्या; औषधांचे प्रकार आणि युनिट; कीबोर्ड शॉर्टकटची पूर्ण यादी. प्रत्येक स्टोअरची स्वतःची सेटिंग."
+   },
+   "steps": [
+    {
+     "en": "Column Visibility hides margin and cost from staff screens if the owner wants.",
+     "mr": "मालकाला हवं असेल तर Column Visibility ने स्टाफच्या स्क्रीनवरून मार्जिन आणि खर्च लपवता येतो."
+    },
+    {
+     "en": "Font Size makes the whole app larger on a 15-inch screen.",
+     "mr": "Font Size ने १५ इंचाच्या स्क्रीनवर संपूर्ण अ‍ॅप मोठं होतं."
+    },
+    {
+     "en": "Shortcuts tab lists every key; the staff learns five and bills without a mouse.",
+     "mr": "Shortcuts टॅबमध्ये प्रत्येक की; स्टाफ पाच शिकतो आणि माऊसशिवाय बिल करतो."
+    }
+   ],
+   "sell": {
+    "en": "The app fits the shop; the shop does not change for the app.",
+    "mr": "अ‍ॅप दुकानाला बसतं; दुकान अ‍ॅपसाठी बदलत नाही."
+   },
+   "pitch": {
+    "en": "If the owner says 'my staff is not computer-literate', show Font Size and the five keys they need.",
+    "mr": "मालक 'माझ्या स्टाफला कॉम्प्युटर येत नाही' म्हणाला तर Font Size आणि लागणाऱ्या पाच की दाखवा."
+   }
+  },
+  {
+   "id": "settings_data",
+   "kind": "screen",
+   "shot": "settings_data.png",
+   "title": {
+    "en": "Data safety — backup, offline, updates",
+    "mr": "डेटाची सुरक्षा — बॅकअप, ऑफलाइन, अपडेट"
+   },
+   "what": {
+    "en": "The PC keeps the shop's own copy of all data and sends every bill to the Satpuda server when the net is up; the phone and web read from there. Google Drive backup is one button. Updates install from inside the app. If the PC dies, a new PC pulls the shop back from the server.",
+    "mr": "PC जवळ दुकानाच्या सर्व डेटाची स्वतःची प्रत असते आणि नेट असताना प्रत्येक बिल सतपुडा सर्व्हरवर जातं; फोन आणि वेब तिथून वाचतात. Google Drive बॅकअप एका बटणात. अपडेट अ‍ॅपमधूनच. PC बिघडला तर नवीन PC सर्व्हरवरून दुकान परत आणतो."
+   },
+   "steps": [
+    {
+     "en": "Net down: billing continues; bills queue and go up when it returns.",
+     "mr": "नेट बंद: बिलिंग चालू; बिलं रांगेत थांबतात, नेट आल्यावर वर जातात."
+    },
+    {
+     "en": "Two counters: a second PC on the shop LAN bills on the same series.",
+     "mr": "दोन काउंटर: दुकानाच्या LAN वर दुसरा PC त्याच मालिकेत बिल करतो."
+    },
+    {
+     "en": "Store switch: one PC can hold more than one shop, each with its own data and settings.",
+     "mr": "स्टोअर स्विच: एका PC वर एकापेक्षा जास्त दुकानं, प्रत्येकाचा डेटा आणि सेटिंग वेगळी."
+    }
+   ],
+   "sell": {
+    "en": "No single hard disk holds the shop's history any more.",
+    "mr": "दुकानाचा इतिहास आता एकाच हार्ड डिस्कवर अवलंबून नाही."
+   },
+   "pitch": {
+    "en": "Ask when they last took a backup. Then ask what happens to udhari records if the PC fails tonight.",
+    "mr": "शेवटचा बॅकअप कधी घेतला ते विचारा. मग विचारा, आज रात्री PC बिघडला तर उधारीच्या नोंदींचं काय."
+   }
+  },
+  {
+   "id": "phone_web",
+   "kind": "none",
+   "title": {
+    "en": "Also included: phone app and web login",
+    "mr": "सोबत मिळतं: फोन अ‍ॅप आणि वेब लॉगिन"
+   },
+   "what": {
+    "en": "The Android app shows the owner the same shop from anywhere: today's sales, dues, stock search, bill making and payment collection. The web login opens the shop in any browser, useful for the accountant or a second location. Both use the same bill series as the PC. (Separate guide.)",
+    "mr": "Android अ‍ॅपमध्ये मालकाला कुठूनही तेच दुकान दिसतं: आजची विक्री, बाकी, स्टॉक शोध, बिल बनवणं आणि वसुली. वेब लॉगिनने दुकान कोणत्याही ब्राउझरमध्ये उघडतं — CA साठी किंवा दुसऱ्या ठिकाणासाठी उपयोगी. दोन्ही PC सारखीच बिल मालिका वापरतात. (वेगळा मार्गदर्शक.)"
+   },
+   "table": [
+    [
+     {
+      "en": "Phone",
+      "mr": "फोन"
+     },
+     {
+      "en": "Dashboard, bills, dues, stock search, payments, purchase entry, opening-stock loader for a new shop.",
+      "mr": "डॅशबोर्ड, बिलं, बाकी, स्टॉक शोध, पेमेंट, खरेदी, नवीन दुकानासाठी ओपनिंग स्टॉक लोडर."
+     }
+    ],
+    [
+     {
+      "en": "Web",
+      "mr": "वेब"
+     },
+     {
+      "en": "medical.satpudacore.online — same login, bills and reports in a browser.",
+      "mr": "medical.satpudacore.online — तेच लॉगिन, ब्राउझरमध्ये बिलं आणि रिपोर्ट."
+     }
+    ],
+    [
+     {
+      "en": "Devices",
+      "mr": "डिव्हाइस"
+     },
+     {
+      "en": "1 PC + 1 phone included; more devices at a small yearly charge.",
+      "mr": "१ PC + १ फोन समाविष्ट; जास्त डिव्हाइससाठी थोडं वार्षिक शुल्क."
+     }
+    ]
+   ],
+   "pitch": {
+    "en": "Show the phone only after the PC demo. The owner's own phone with their own shop's numbers is the strongest close — offer to install it on the spot after sign-up.",
+    "mr": "PC डेमोनंतरच फोन दाखवा. मालकाच्या स्वतःच्या फोनवर त्याच्याच दुकानाचे आकडे — ही सर्वात मजबूत समाप्ती. साइन-अपनंतर लगेच इन्स्टॉल करून देण्याची ऑफर द्या."
+   }
+  },
+  {
+   "id": "onboarding",
+   "kind": "none",
+   "title": {
+    "en": "From sign-up to first bill",
+    "mr": "साइन-अप पासून पहिल्या बिलापर्यंत"
+   },
+   "what": {
+    "en": "A new shop is live the same day. The installer creates the shop, the profile is filled, the printer is tested, and stock comes in either from the old software's backup or from the opening-stock loader on a phone.",
+    "mr": "नवीन दुकान त्याच दिवशी सुरू. इन्स्टॉलर दुकान तयार करतो, माहिती भरली जाते, प्रिंटर तपासला जातो, आणि स्टॉक जुन्या सॉफ्टवेअरच्या बॅकअपमधून किंवा फोनवरच्या ओपनिंग-स्टॉक लोडरमधून येतो."
+   },
+   "table": [
+    [
+     {
+      "en": "1. Install",
+      "mr": "१. इन्स्टॉल"
+     },
+     {
+      "en": "Run the installer, enter the shop name. The shop starts with a short trial period that the office extends on payment.",
+      "mr": "इन्स्टॉलर चालवा, दुकानाचं नाव टाका. थोड्या ट्रायल कालावधीने सुरुवात, पेमेंटनंतर ऑफिस वाढवतं."
+     }
+    ],
+    [
+     {
+      "en": "2. Profile",
+      "mr": "२. माहिती"
+     },
+     {
+      "en": "Name, address, GSTIN, DL numbers, logo, bill style, printer test.",
+      "mr": "नाव, पत्ता, GSTIN, DL नंबर, लोगो, बिलाची पद्धत, प्रिंटर टेस्ट."
+     }
+    ],
+    [
+     {
+      "en": "3. Old data",
+      "mr": "३. जुना डेटा"
+     },
+     {
+      "en": "Collect the old software's backup (Micropro, PharmaZip, Medivision, Marg CSV) and send it to the office; stock, parties and old bills come back loaded.",
+      "mr": "जुन्या सॉफ्टवेअरचा बॅकअप (Micropro, PharmaZip, Medivision, Marg CSV) घेऊन ऑफिसला पाठवा; स्टॉक, पार्ट्या आणि जुनी बिलं भरून परत येतात."
+     }
+    ],
+    [
+     {
+      "en": "4. No old software",
+      "mr": "४. जुनं सॉफ्टवेअर नाही"
+     },
+     {
+      "en": "Opening stock on the phone loader rack by rack, or straight from purchase bills.",
+      "mr": "फोन लोडरवर रॅकप्रमाणे ओपनिंग स्टॉक, किंवा थेट खरेदी बिलांमधून."
+     }
+    ],
+    [
+     {
+      "en": "5. Training",
+      "mr": "५. प्रशिक्षण"
+     },
+     {
+      "en": "One sitting for billing, purchase and returns; the in-app help answers the rest.",
+      "mr": "बिलिंग, खरेदी आणि रिटर्नसाठी एक बैठक; बाकी अ‍ॅपमधली मदत सांगते."
+     }
+    ],
+    [
+     {
+      "en": "6. Support",
+      "mr": "६. सपोर्ट"
+     },
+     {
+      "en": "WhatsApp group per shop with the office. Updates arrive inside the app.",
+      "mr": "प्रत्येक दुकानासाठी ऑफिससोबत WhatsApp ग्रुप. अपडेट अ‍ॅपमध्येच येतात."
+     }
+    ]
+   ],
+   "pitch": {
+    "en": "Never promise a date for old-data import without asking the office which software and how many years. Collect the backup file before you leave the shop.",
+    "mr": "कोणतं सॉफ्टवेअर आणि किती वर्षं हे ऑफिसला विचारल्याशिवाय जुन्या डेटाची तारीख कधीही देऊ नका. दुकानातून निघण्याआधी बॅकअप फाइल घ्या."
+   }
+  },
+  {
+   "id": "salesperson",
+   "kind": "none",
+   "title": {
+    "en": "For the salesperson: questions, objections, rules",
+    "mr": "विक्री प्रतिनिधीसाठी: प्रश्न, आक्षेप, नियम"
+   },
+   "what": {
+    "en": "Five questions to ask before the demo, the answers to the objections you will hear, and the things you must never promise.",
+    "mr": "डेमोआधी विचारायचे पाच प्रश्न, ऐकू येणाऱ्या आक्षेपांची उत्तरं, आणि कधीही न द्यायची वचनं."
+   },
+   "table": [
+    [
+     {
+      "en": "Ask first",
+      "mr": "आधी विचारा"
+     },
+     {
+      "en": "Which software today? Bills per day? Printer type (laser / dot-matrix / thermal)? Retail, wholesale or both? One counter or two? Who does the GST?",
+      "mr": "आज कोणतं सॉफ्टवेअर? दिवसाला किती बिलं? प्रिंटर कोणता (लेझर / डॉट-मॅट्रिक्स / थर्मल)? रिटेल, होलसेल की दोन्ही? एक काउंटर की दोन? GST कोण करतं?"
+     }
+    ],
+    [
+     {
+      "en": "'Net goes often here'",
+      "mr": "'इथे नेट वारंवार जातं'"
+     },
+     {
+      "en": "Billing is on the PC; the net only carries copies to the phone. Nothing stops.",
+      "mr": "बिलिंग PC वर आहे; नेट फक्त फोनवर प्रत नेतं. काहीही थांबत नाही."
+     }
+    ],
+    [
+     {
+      "en": "'My old data'",
+      "mr": "'माझा जुना डेटा'"
+     },
+     {
+      "en": "Brought in by the office from the old backup — stock, parties, dues, old bills. Shown on this guide's onboarding page.",
+      "mr": "जुन्या बॅकअपमधून ऑफिस आणून देतं — स्टॉक, पार्ट्या, बाकी, जुनी बिलं. या मार्गदर्शकाच्या ऑनबोर्डिंग पानावर."
+     }
+    ],
+    [
+     {
+      "en": "'Staff can't use computers'",
+      "mr": "'स्टाफला कॉम्प्युटर येत नाही'"
+     },
+     {
+      "en": "Five keys make a bill. Large font. Marathi names for customers and villages work.",
+      "mr": "पाच कीमध्ये बिल. मोठी अक्षरं. ग्राहक आणि गावांची मराठी नावं चालतात."
+     }
+    ],
+    [
+     {
+      "en": "'Inspector asks for registers'",
+      "mr": "'इन्स्पेक्टर रजिस्टर मागतो'"
+     },
+     {
+      "en": "Schedule register and stock register print from the bills already made.",
+      "mr": "शेड्यूल रजिस्टर आणि स्टॉक रजिस्टर आधीच बनलेल्या बिलांमधून छापतात."
+     }
+    ],
+    [
+     {
+      "en": "'Price'",
+      "mr": "'किंमत'"
+     },
+     {
+      "en": "Quote only the current price sheet from the office. Compare with a year of wasted expiry stock and CA data-entry charges.",
+      "mr": "ऑफिसच्या चालू किंमतपत्रकातूनच किंमत सांगा. वर्षभराच्या वाया गेलेल्या एक्स्पायरी मालाशी आणि CA च्या डेटा-एंट्री शुल्काशी तुलना करा."
+     }
+    ],
+    [
+     {
+      "en": "Never promise",
+      "mr": "कधीही वचन देऊ नका"
+     },
+     {
+      "en": "A feature not in this guide; a data-import date without the office; a layout for a printer you have not seen; anything about passwords or the admin panel.",
+      "mr": "या मार्गदर्शकात नसलेलं फीचर; ऑफिसशिवाय डेटा-इम्पोर्टची तारीख; न पाहिलेल्या प्रिंटरसाठी लेआउट; पासवर्ड किंवा अ‍ॅडमिन पॅनेलबद्दल काहीही."
+     }
+    ],
+    [
+     {
+      "en": "After every visit",
+      "mr": "प्रत्येक भेटीनंतर"
+     },
+     {
+      "en": "Shop name, town, phone, current software, bills/day, printer, objection heard, next date — in the lead sheet the same day.",
+      "mr": "दुकानाचं नाव, गाव, फोन, सध्याचं सॉफ्टवेअर, बिलं/दिवस, प्रिंटर, ऐकलेला आक्षेप, पुढची तारीख — त्याच दिवशी लीड शीटमध्ये."
+     }
+    ]
+   ]
+  }
+ ]
+}
