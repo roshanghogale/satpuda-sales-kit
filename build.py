@@ -49,14 +49,14 @@ body { margin: 0; font-family: 'Nirmala UI', 'Segoe UI', Arial, sans-serif; colo
 .top .num { font-size: 8.5pt; background: rgba(255,255,255,.18); border-radius: 10mm; padding: 1mm 3mm; white-space: nowrap; }
 .shot { width: 100%%; border: 1px solid #d7deea; border-radius: 3mm; display: block; box-shadow: 0 1.5mm 4mm rgba(20,40,80,.10); background: #fff; }
 .shot.small { width: 60%%; margin: 0 auto; }
-.what { font-size: 10.3pt; line-height: 1.5; margin: 3.5mm 0 2mm; }
-h2 { font-size: 9pt; color: #1f4fa3; margin: 3mm 0 1.5mm; text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: 2mm; }
+.what { font-size: 11pt; line-height: 1.5; margin: 3.5mm 0 2mm; }
+h2 { font-size: 9.6pt; color: #1f4fa3; margin: 3mm 0 1.5mm; text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: 2mm; }
 h2::before { content: ''; width: 2.4mm; height: 2.4mm; border-radius: 50%%; background: linear-gradient(135deg, #7a2bd6, #1299c4); }
-ol.steps { list-style: none; margin: 0; padding: 0; font-size: 9.8pt; line-height: 1.45; counter-reset: st; }
+ol.steps { list-style: none; margin: 0; padding: 0; font-size: 10.3pt; line-height: 1.45; counter-reset: st; }
 ol.steps li { counter-increment: st; position: relative; padding-left: 7.5mm; margin-bottom: 1.3mm; }
 ol.steps li::before { content: counter(st); position: absolute; left: 0; top: .2mm; width: 5.4mm; height: 5.4mm; border-radius: 50%%;
         background: linear-gradient(135deg, #1f4fa3, #1299c4); color: #fff; font-size: 7.6pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-.card { border-radius: 3mm; padding: 2.6mm 4mm 2.6mm 11mm; font-size: 9.6pt; line-height: 1.45; margin-top: 2.6mm; position: relative; }
+.card { border-radius: 3mm; padding: 2.8mm 4mm 2.8mm 11mm; font-size: 10.3pt; line-height: 1.45; margin-top: 2.6mm; position: relative; }
 .card::before { position: absolute; left: 3.2mm; top: 2.4mm; width: 5.6mm; height: 5.6mm; border-radius: 50%%; color: #fff; font-size: 8.5pt; font-weight: 700;
         display: flex; align-items: center; justify-content: center; }
 .sell { background: #eaf7ee; border: 1px solid #bfe5cb; }
@@ -79,16 +79,16 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: .2
 .cover .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 10mm; }
 .cover .feat div { background: #fff; border: 1px solid #dde4ef; border-radius: 3mm; padding: 3mm 3.5mm; font-size: 9.2pt; line-height: 1.35; color: #1b2636; box-shadow: 0 1mm 3mm rgba(20,40,80,.06); }
 .cover .feat b { display: block; color: #1f4fa3; font-size: 10pt; margin-bottom: .8mm; }
-.toc { display: grid; grid-template-columns: 1fr 1fr; gap: .6mm 6mm; list-style: none; margin: 0; padding: 0; counter-reset: tc; }
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; list-style: none; margin: 0; padding: 0; counter-reset: tc; }
 .toc .pn { float: right; color: #1f4fa3; font-weight: 700; margin-left: 2mm; }
-.toc li { counter-increment: tc; font-size: 9pt; line-height: 1.25; padding: 1.1mm 1.5mm 1.1mm 8mm; position: relative; border-bottom: 1px solid #e6ebf3; }
-.toc li::before { content: counter(tc); position: absolute; left: 0; top: 1.1mm; width: 5.5mm; text-align: right; color: #1299c4; font-weight: 700; font-size: 9pt; }
+.toc li { counter-increment: tc; font-size: 9.8pt; line-height: 1.3; padding: 1.5mm 2mm 1.5mm 9mm; position: relative; border-bottom: 1px solid #e6ebf3; }
+.toc li::before { content: counter(tc); position: absolute; left: 0; top: 1.5mm; width: 6mm; text-align: right; color: #1299c4; font-weight: 700; font-size: 9pt; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
 .two img { width: 100%%; border: 1px solid #d7deea; border-radius: 3mm; box-shadow: 0 1.5mm 4mm rgba(20,40,80,.10); background: #fff; }
 .two.stack { display: flex; flex-direction: column; gap: 3mm; }
 .blk { display: block; }
 .contd { font-size: 9pt; color: #7d8aa0; margin: 0 0 3mm; }
-.kv { width: 100%%; border-collapse: separate; border-spacing: 0 1.2mm; font-size: 9.6pt; margin-top: 1mm; }
+.kv { width: 100%%; border-collapse: separate; border-spacing: 0 1.2mm; font-size: 10.3pt; margin-top: 1mm; }
 .kv td { padding: 2mm 3mm; vertical-align: top; background: #f4f7fc; line-height: 1.4; }
 .kv td:first-child { font-weight: 700; width: 30%%; color: #1f4fa3; border-radius: 2.5mm 0 0 2.5mm; background: #e9effa; }
 .kv td:last-child { border-radius: 0 2.5mm 2.5mm 0; }
