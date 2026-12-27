@@ -13,8 +13,8 @@
    "mr": "बिलिंग, खरेदी, स्टॉक, एक्स्पायरी, उधारी, GST आणि ड्रग लायसन्सचे रिपोर्ट — एकाच PC वर, इंटरनेट असो वा नसो. या मार्गदर्शकाच्या प्रत्येक पानावर एक स्क्रीन दुकानाला दिसते तशी दाखवली आहे, ती काय करते आणि काउंटरवर कशी वापरतात ते सांगितलं आहे."
   },
   "cover_tag": {
-   "en": "Satpuda Core Private Limited · Sales edition 1 · 26 December 2026",
-   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · विक्री प्रत १ · २६ डिसेंबर २०२६"
+   "en": "Satpuda Core Private Limited · Sales edition 2 · 27 December 2026",
+   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · विक्री प्रत २ · २७ डिसेंबर २०२६"
   },
   "footer": {
    "en": "Satpuda Core — PC app guide. Screens from a demo shop; all names and numbers are made up.",
@@ -112,6 +112,46 @@
      {
       "en": "Stock, customers, suppliers and old bills moved in from Micropro, PharmaZip, Medivision and similar software.",
       "mr": "Micropro, PharmaZip, Medivision अशा सॉफ्टवेअरमधून स्टॉक, ग्राहक, सप्लायर आणि जुनी बिलं आणून दिली जातात."
+     }
+    ],
+    [
+     {
+      "en": "Regular customers",
+      "mr": "रेग्युलर ग्राहक"
+     },
+     {
+      "en": "Each customer's standing list of monthly medicines pops up on the bill; the phone shows the same list.",
+      "mr": "प्रत्येक ग्राहकाची दर महिन्याच्या औषधांची यादी बिलावर समोर येते; फोनवर तीच यादी."
+     }
+    ],
+    [
+     {
+      "en": "Wholesale",
+      "mr": "होलसेल"
+     },
+     {
+      "en": "A separate wholesale store: parties with GSTIN and DL, Rate A / B / C, A4 tax invoice, dot-matrix text invoice.",
+      "mr": "वेगळं होलसेल स्टोअर: GSTIN आणि DL असलेल्या पार्ट्या, रेट A / B / C, A4 टॅक्स इनव्हॉइस, डॉट-मॅट्रिक्स मजकूर इनव्हॉइस."
+     }
+    ],
+    [
+     {
+      "en": "Shelf, reorder, merge",
+      "mr": "शेल्फ, रीऑर्डर, मर्ज"
+     },
+     {
+      "en": "Rack / section / box per medicine, supplier-wise order drafts, duplicate names merged into one stock.",
+      "mr": "प्रत्येक औषधाचा रॅक / सेक्शन / बॉक्स, सप्लायरप्रमाणे ऑर्डरचे मसुदे, दुप्पट नावं एका स्टॉकमध्ये."
+     }
+    ],
+    [
+     {
+      "en": "Two counters, two shops",
+      "mr": "दोन काउंटर, दोन दुकानं"
+     },
+     {
+      "en": "Counter PCs on the shop LAN without internet; several stores on one PC; a price list for non-medicine items.",
+      "mr": "इंटरनेटशिवाय दुकानाच्या LAN वर काउंटर PC; एका PC वर अनेक स्टोअर; औषध नसलेल्या वस्तूंची दरयादी."
      }
     ]
    ],
@@ -338,6 +378,88 @@
    "stack": true
   },
   {
+   "id": "regular",
+   "kind": "two",
+   "shots": [
+    "regular_offer_c.png",
+    "regular_manager_c.png"
+   ],
+   "title": {
+    "en": "Regular medicines — the customer's standing list",
+    "mr": "रेग्युलर औषधं — ग्राहकाची ठरलेली यादी"
+   },
+   "what": {
+    "en": "For the BP, sugar and thyroid customers who buy the same medicines every month. The shop keeps a list per customer. The moment that customer is picked on a bill, the list pops up (first picture): give all, give some, change a quantity, and the lines are on the bill. The second picture is where the list is made and edited.",
+    "mr": "दर महिन्याला तीच औषधं घेणाऱ्या BP, शुगर, थायरॉइडच्या ग्राहकांसाठी. दुकान प्रत्येक ग्राहकाची यादी ठेवतं. बिलावर तो ग्राहक निवडताच यादी समोर येते (पहिलं चित्र): सगळी द्या, काही द्या, नग बदला — ओळी बिलात. दुसऱ्या चित्रात यादी बनवतात आणि बदलतात."
+   },
+   "steps": [
+    {
+     "en": "Sales → Tabs & Tools → Regular medicines opens the list for the customer on the bill; 'Yaadi badla' on the popup does the same.",
+     "mr": "Sales → Tabs & Tools → Regular medicines ने बिलावरच्या ग्राहकाची यादी उघडते; पॉपअपवरचं 'यादी बदला' तेच करतं."
+    },
+    {
+     "en": "Quantity is kept in strips, tablets or units per medicine, so the popup already has the right numbers.",
+     "mr": "प्रत्येक औषधाचे नग स्ट्रिप, गोळ्या किंवा युनिटमध्ये ठेवलेले असतात, त्यामुळे पॉपअपमध्ये आकडे आधीच बरोबर."
+    },
+    {
+     "en": "'Take from this bill' turns the lines of an open bill into the customer's list in one click.",
+     "mr": "'या बिलातली औषधं यादीत घ्या' ने उघड्या बिलाच्या ओळी एका क्लिकमध्ये ग्राहकाची यादी होतात."
+    },
+    {
+     "en": "The phone app shows the same list for the same customer.",
+     "mr": "फोन अ‍ॅपवर त्याच ग्राहकाची तीच यादी दिसते."
+    }
+   ],
+   "sell": {
+    "en": "A monthly customer's bill is three keys: pick the name, Enter on the popup, F5.",
+    "mr": "महिन्याच्या ग्राहकाचं बिल तीन कीमध्ये: नाव निवडा, पॉपअपवर Enter, F5."
+   },
+   "pitch": {
+    "en": "Ask: 'How many customers come every month for the same medicines?' Then show the popup appearing on their name.",
+    "mr": "विचारा: 'दर महिन्याला तीच औषधं घ्यायला किती ग्राहक येतात?' मग त्यांच्या नावावर पॉपअप येताना दाखवा."
+   },
+   "cols": true
+  },
+  {
+   "id": "sales_tools",
+   "kind": "small",
+   "shot": "sales_tools_c.png",
+   "title": {
+    "en": "Sales — several bills open, Tabs & Tools",
+    "mr": "सेल्स — एकावेळी अनेक बिलं, Tabs & Tools"
+   },
+   "what": {
+    "en": "Each open bill is a tab at the top of the Sales screen. A customer who steps away to fetch money keeps their bill; the next customer is billed in a new tab. Tabs & Tools holds the extras: new sale, close this sale, recent bills, last bill, add a medicine that is not in stock, the signature picture on bills, and regular medicines.",
+    "mr": "Sales स्क्रीनवर प्रत्येक उघडं बिल म्हणजे वरचा एक टॅब. पैसे आणायला गेलेल्या ग्राहकाचं बिल तसंच राहतं; पुढच्या ग्राहकाचं बिल नवीन टॅबमध्ये. Tabs & Tools मध्ये बाकीचं: नवीन सेल, हे बिल बंद, अलीकडची बिलं, शेवटचं बिल, स्टॉकमध्ये नसलेलं औषध जोडणं, बिलावरची सहीची प्रतिमा, आणि रेग्युलर औषधं."
+   },
+   "steps": [
+    {
+     "en": "Ctrl+T new tab, Ctrl+Tab next tab, Ctrl+W close — the same keys as a browser.",
+     "mr": "Ctrl+T नवीन टॅब, Ctrl+Tab पुढचा टॅब, Ctrl+W बंद — ब्राउझरसारख्याच की."
+    },
+    {
+     "en": "A half-made bill is autosaved; if the PC restarts it is offered back.",
+     "mr": "अर्धवट बिल आपोआप सेव्ह होतं; PC रीस्टार्ट झाला तरी परत मिळतं."
+    },
+    {
+     "en": "Add no stock: sells a medicine the shop has not entered yet; stock is corrected when the purchase comes in.",
+     "mr": "Add no stock: अजून न भरलेलं औषध विकता येतं; खरेदी आल्यावर स्टॉक जुळतो."
+    },
+    {
+     "en": "Recent bills / Last bill reopen a bill for a reprint or a correction without leaving the screen.",
+     "mr": "Recent bills / Last bill ने स्क्रीन न सोडता बिल पुन्हा उघडून छापता किंवा दुरुस्त करता येतं."
+    }
+   ],
+   "sell": {
+    "en": "Rush hour at the counter does not mean lost bills or lost customers.",
+    "mr": "काउंटरवरची गर्दी म्हणजे बिलं किंवा ग्राहक हरवणं नाही."
+   },
+   "pitch": {
+    "en": "Open two tabs in front of the owner and switch between them with Ctrl+Tab. Say 'this is a Sunday morning'.",
+    "mr": "मालकासमोर दोन टॅब उघडा आणि Ctrl+Tab ने बदला. म्हणा — 'हा रविवार सकाळचा काउंटर.'"
+   }
+  },
+  {
    "id": "bill_print",
    "kind": "two",
    "shots": [
@@ -375,6 +497,86 @@
     "mr": "A5, A6 आणि डॉट-मॅट्रिक्स स्लिपचे छापलेले नमुने सोबत ठेवा. लेआउटचं वचन देण्याआधी त्यांचा प्रिंटर कोणता ते विचारा."
    },
    "cols": true
+  },
+  {
+   "id": "bill_paper",
+   "kind": "two",
+   "shots": [
+    "settings_bill_paper.png",
+    "settings_print_buttons.png"
+   ],
+   "title": {
+    "en": "Bill paper, copies and the two print buttons",
+    "mr": "बिलाचा कागद, प्रती आणि दोन प्रिंट बटणं"
+   },
+   "what": {
+    "en": "Paper & Copies decides the bill size (A4, A5, A6, dot-matrix slip in inches), how many copies, and which printer. Sales Print Buttons sets what F7 and F8 do — for example F7 = A5 on the laser printer, F8 = slip on the dot-matrix. The shop decides once; the staff only presses the key.",
+    "mr": "Paper & Copies मध्ये बिलाचा आकार (A4, A5, A6, इंचातली डॉट-मॅट्रिक्स स्लिप), किती प्रती आणि कोणता प्रिंटर. Sales Print Buttons मध्ये F7 आणि F8 काय करणार — उदा. F7 = लेझरवर A5, F8 = डॉट-मॅट्रिक्सवर स्लिप. दुकान एकदा ठरवतं; स्टाफ फक्त की दाबतो."
+   },
+   "steps": [
+    {
+     "en": "Dot-matrix: paper height is set in half inches so the bill matches the pre-cut stationery.",
+     "mr": "डॉट-मॅट्रिक्स: कागदाची उंची अर्ध्या इंचात सेट होते, म्हणजे बिल आधीच कापलेल्या कागदाला बसतं."
+    },
+    {
+     "en": "Four bill templates: tax invoice, compact, slip, and an A6 dot-matrix layout copied from the shop's old bill.",
+     "mr": "चार बिल साचे: टॅक्स इनव्हॉइस, कॉम्पॅक्ट, स्लिप आणि दुकानाच्या जुन्या बिलावरून केलेला A6 डॉट-मॅट्रिक्स लेआउट."
+    },
+    {
+     "en": "Duplicate copies print with a DUPLICATE label; the first copy stays ORIGINAL.",
+     "mr": "दुसरी प्रत DUPLICATE खुणेसह छापते; पहिली ORIGINAL राहते."
+    },
+    {
+     "en": "Printer Setup remembers the printer per paper, so the laser and the dot-matrix never get mixed up.",
+     "mr": "Printer Setup प्रत्येक कागदासाठी प्रिंटर लक्षात ठेवतं, म्हणजे लेझर आणि डॉट-मॅट्रिक्सची कधी अदलाबदल होत नाही."
+    }
+   ],
+   "sell": {
+    "en": "Whatever printer and paper the shop already owns keeps working.",
+    "mr": "दुकानाकडे आधीपासून असलेला प्रिंटर आणि कागद तसाच चालू राहतो."
+   },
+   "pitch": {
+    "en": "Ask which printer they have before the demo and open this page set to that printer. Never promise a layout for a printer you have not seen.",
+    "mr": "डेमोआधी कोणता प्रिंटर आहे ते विचारा आणि हे पान त्याच प्रिंटरवर सेट करून उघडा. न पाहिलेल्या प्रिंटरसाठी लेआउटचं वचन देऊ नका."
+   }
+  },
+  {
+   "id": "bill_fields",
+   "kind": "two",
+   "shots": [
+    "settings_bill_fields.png",
+    "settings_bill_text.png"
+   ],
+   "title": {
+    "en": "Bill fields and bill text lines",
+    "mr": "बिलावरचे रकाने आणि मजकुराच्या ओळी"
+   },
+   "what": {
+    "en": "Bill Fields ticks what prints on the bill: previous due, doctor, HSN, batch, expiry, pack, FSSAI, the shop's logo and the owner's signature picture. Bill Text Lines are the shop's own sentences at the foot of the bill — thanks, return policy, the wholesale declaration — in Marathi or English.",
+    "mr": "Bill Fields मध्ये बिलावर काय छापायचं ते टिक करा: मागची बाकी, डॉक्टर, HSN, बॅच, एक्स्पायरी, पॅक, FSSAI, दुकानाचा लोगो आणि मालकाच्या सहीची प्रतिमा. Bill Text Lines म्हणजे बिलाच्या तळाशी दुकानाची स्वतःची वाक्यं — आभार, परत घेण्याचा नियम, होलसेल डिक्लरेशन — मराठीत किंवा इंग्रजीत."
+   },
+   "steps": [
+    {
+     "en": "Previous Due, Bill Due and Total Due lines hide themselves when the customer has cleared everything.",
+     "mr": "ग्राहकाने सगळं चुकतं केलं असेल तर Previous Due, Bill Due, Total Due ओळी आपोआप लपतात."
+    },
+    {
+     "en": "The signature picture can be switched off for one bill from Tabs & Tools.",
+     "mr": "सहीची प्रतिमा एका बिलापुरती Tabs & Tools मधून बंद करता येते."
+    },
+    {
+     "en": "The wholesale declaration is a separate box, so a retail bill never carries it.",
+     "mr": "होलसेल डिक्लरेशनचा वेगळा बॉक्स आहे, त्यामुळे रिटेल बिलावर ते कधी येत नाही."
+    }
+   ],
+   "sell": {
+    "en": "The bill looks like the shop's bill, not like software.",
+    "mr": "बिल दुकानाचं बिल वाटतं, सॉफ्टवेअरचं नाही."
+   },
+   "pitch": {
+    "en": "Take the shop's current printed bill, tick the same fields here and print one. Owners buy what looks familiar.",
+    "mr": "दुकानाचं सध्याचं छापील बिल घ्या, इथे तेच रकाने टिक करा आणि एक छापा. ओळखीचं दिसतं तेच मालक घेतात."
+   }
   },
   {
    "id": "sales_history",
@@ -451,6 +653,107 @@
    }
   },
   {
+   "id": "print_all",
+   "kind": "small",
+   "shot": "print_all_c.png",
+   "title": {
+    "en": "Print All — many bills in one go",
+    "mr": "Print All — एकदम अनेक बिलं"
+   },
+   "what": {
+    "en": "Filter Sales History by date, customer or due status and press Print All Bills: every bill in the list prints, or is saved as one PDF. Used for the month's udhari bills of one customer, or for a doctor's bills at month end.",
+    "mr": "Sales History तारीख, ग्राहक किंवा बाकीप्रमाणे गाळा आणि Print All Bills दाबा: यादीतलं प्रत्येक बिल छापतं, किंवा एकाच PDF मध्ये सेव्ह होतं. एका ग्राहकाची महिन्याची उधारीची बिलं, किंवा महिनाअखेरीस डॉक्टरची बिलं यासाठी."
+   },
+   "steps": [
+    {
+     "en": "Due Only prints just the unpaid bills — the udhari reminder for a customer.",
+     "mr": "Due Only ने फक्त न भरलेली बिलं छापतात — ग्राहकासाठी उधारीची आठवण."
+    },
+    {
+     "en": "Paper is chosen in the dialog (A5 or A6), and a copy label (DUPLICATE) can be added.",
+     "mr": "कागद डायलॉगमध्येच निवडा (A5 किंवा A6); प्रतीवर खूण (DUPLICATE) लावता येते."
+    },
+    {
+     "en": "Save PDF makes a single file for WhatsApp instead of a stack of paper.",
+     "mr": "Save PDF ने कागदाच्या गठ्ठ्याऐवजी WhatsApp साठी एकच फाइल."
+    }
+   ],
+   "sell": {
+    "en": "Month-end bill copies for a doctor or a customer take a minute, not an evening.",
+    "mr": "डॉक्टर किंवा ग्राहकासाठी महिनाअखेरीच्या बिलांच्या प्रती एका मिनिटात, संध्याकाळभर नाही."
+   },
+   "pitch": {
+    "en": "Ask whether any doctor or hospital asks for copies of its patients' bills. Show the filter plus Print All.",
+    "mr": "कोणी डॉक्टर किंवा हॉस्पिटल आपल्या पेशंटच्या बिलांच्या प्रती मागतं का विचारा. फिल्टर आणि Print All दाखवा."
+   }
+  },
+  {
+   "id": "wholesale",
+   "kind": "screen",
+   "shot": "wholesale_sale.png",
+   "title": {
+    "en": "Wholesale — party bills with Rate A / B / C",
+    "mr": "होलसेल — पार्टीची बिलं, रेट A / B / C"
+   },
+   "what": {
+    "en": "A wholesale shop (or the wholesale side of a retail shop) is a separate store with its own stock, parties and bill series. The party is a medical with GSTIN, DL numbers and credit days. Each medicine carries three selling rates — A, B, C — set as a margin over the purchase rate; the arrow keys pick one on the line. Scheme free, discount % and HSN-wise GST sit on every line; history and reports are under Wholesale bills & tools.",
+    "mr": "होलसेल दुकान (किंवा रिटेल दुकानाची होलसेल बाजू) म्हणजे स्वतःचा स्टॉक, पार्ट्या आणि बिल सिरीज असलेलं वेगळं स्टोअर. पार्टी म्हणजे मेडिकल — GSTIN, DL नंबर, क्रेडिट दिवस. प्रत्येक औषधाचे तीन विक्री रेट — A, B, C — खरेदी रेटवर मार्जिन म्हणून; ओळीवर बाण कीने एक निवडा. स्कीम फ्री, डिस्काउंट % आणि HSN प्रमाणे GST प्रत्येक ओळीवर; हिस्ट्री आणि रिपोर्ट Wholesale bills & tools खाली."
+   },
+   "steps": [
+    {
+     "en": "Type the medical's name; GSTIN, address and place of supply fill from the party record. A new party is saved with its first bill.",
+     "mr": "मेडिकलचं नाव टाइप करा; GSTIN, पत्ता, पुरवठ्याचं ठिकाण पार्टीच्या नोंदीतून भरतं. नवीन पार्टी पहिल्या बिलासोबत सेव्ह होते."
+    },
+    {
+     "en": "The last rate given to that party for that medicine is shown, so the same party gets the same rate.",
+     "mr": "त्या पार्टीला त्या औषधाचा मागे दिलेला रेट दिसतो, म्हणजे त्याच पार्टीला तोच रेट."
+    },
+    {
+     "en": "Cost / Rate A-B-C are set per purchase line; margins A/B/C (for example 8 / 10 / 12 %) are store settings.",
+     "mr": "Cost / Rate A-B-C प्रत्येक खरेदी ओळीवर ठरतात; मार्जिन A/B/C (उदा. ८ / १० / १२ %) स्टोअरची सेटिंग."
+    }
+   ],
+   "sell": {
+    "en": "One licence runs the retail counter and the wholesale desk, with nothing mixed up between them.",
+    "mr": "एकाच लायसन्समध्ये रिटेल काउंटर आणि होलसेल टेबल, दोन्हीत काहीही मिसळत नाही."
+   },
+   "pitch": {
+    "en": "Only for shops that supply other medicals. Ask 'how many medicals do you supply?' first; if none, skip this page.",
+    "mr": "फक्त दुसऱ्या मेडिकलना माल देणाऱ्या दुकानांसाठी. आधी 'किती मेडिकलना माल देता?' विचारा; एकही नसेल तर हे पान सोडा."
+   }
+  },
+  {
+   "id": "wholesale_bill",
+   "kind": "screen",
+   "shot": "wholesale_bill.png",
+   "title": {
+    "en": "The wholesale tax invoice",
+    "mr": "होलसेल टॅक्स इनव्हॉइस"
+   },
+   "what": {
+    "en": "A4 GST tax invoice with the party's GSTIN and DL numbers, HSN-wise tax summary, scheme free, a DISC % column, the discount shown in rupees and in percent, and the shop's declaration. Prints on laser, or as plain text on a dot-matrix in the classic, memo or distributor style.",
+    "mr": "A4 GST टॅक्स इनव्हॉइस — पार्टीचा GSTIN आणि DL नंबर, HSN प्रमाणे करसारांश, स्कीम फ्री, DISC % कॉलम, डिस्काउंट रुपयांत आणि टक्क्यांत, आणि दुकानाचं डिक्लरेशन. लेझरवर छापतं, किंवा डॉट-मॅट्रिक्सवर साध्या मजकुरात — क्लासिक, मेमो किंवा डिस्ट्रिब्युटर स्टाइलमध्ये."
+   },
+   "steps": [
+    {
+     "en": "Three layout ticks in settings: DISC % column, percent beside the discount total, and no 'Sign of Customer' box.",
+     "mr": "सेटिंगमध्ये तीन टिक: DISC % कॉलम, डिस्काउंट एकूणाशेजारी टक्के, आणि 'Sign of Customer' बॉक्स नको."
+    },
+    {
+     "en": "The same invoice is the GSTR-1 line: B2B with the party's GSTIN, nothing typed twice.",
+     "mr": "हेच इनव्हॉइस GSTR-1 ची ओळ: पार्टीच्या GSTIN सह B2B, काहीही दोनदा टाइप नाही."
+    }
+   ],
+   "sell": {
+    "en": "The invoice a distributor's party expects, from the same software as the counter.",
+    "mr": "डिस्ट्रिब्युटरच्या पार्टीला अपेक्षित असलेलं इनव्हॉइस, काउंटरच्याच सॉफ्टवेअरमधून."
+   },
+   "pitch": {
+    "en": "Carry a printed sample. Wholesale owners look at the invoice first and the screen second.",
+    "mr": "छापलेला नमुना सोबत ठेवा. होलसेल मालक आधी इनव्हॉइस बघतो, स्क्रीन नंतर."
+   }
+  },
+  {
    "id": "purchase",
    "kind": "screen",
    "shot": "purchase_bill.png",
@@ -487,6 +790,48 @@
    "pitch": {
     "en": "Type 'augm' and let them watch the line fill itself. Then show the last-rate hint.",
     "mr": "'augm' टाइप करा आणि ओळ आपोआप भरताना त्यांना पाहू द्या. मग मागच्या रेटची सूचना दाखवा."
+   }
+  },
+  {
+   "id": "purchase_fields",
+   "kind": "two",
+   "shots": [
+    "settings_purchase_fields.png",
+    "settings_med_types.png"
+   ],
+   "title": {
+    "en": "Purchase form the shop's way — fields, types, units",
+    "mr": "दुकानाला हवा तसा खरेदी फॉर्म — रकाने, प्रकार, युनिट"
+   },
+   "what": {
+    "en": "Purchase Form Fields: untick any box the shop never fills (scheme, content, HSN, discount) and it leaves the Purchase screen for every PC of the shop. A hidden box counts as empty; fields marked (master) still fill from the master list. Medicine Types, Units and Schedules are the shop's own lists.",
+    "mr": "Purchase Form Fields: दुकान कधीच न भरणारा बॉक्स (स्कीम, कंटेंट, HSN, डिस्काउंट) अनटिक करा — तो दुकानाच्या प्रत्येक PC वरच्या Purchase स्क्रीनवरून जातो. लपवलेला बॉक्स रिकामा धरला जातो; (master) खूण असलेले रकाने मास्टर यादीतून तरीही भरतात. Medicine Types, Units आणि Schedules दुकानाच्या स्वतःच्या याद्या."
+   },
+   "steps": [
+    {
+     "en": "A free-only line (quantity 0, free 10) is allowed; the rate comes from the batch.",
+     "mr": "फक्त फ्रीची ओळ (नग ०, फ्री १०) चालते; रेट बॅचमधून येतो."
+    },
+    {
+     "en": "Purchase date is checked against the financial year — a bill typed with last year's date is caught.",
+     "mr": "खरेदीची तारीख आर्थिक वर्षाशी तपासली जाते — गेल्या वर्षाची तारीख टाइप झाली तर पकडली जाते."
+    },
+    {
+     "en": "'Bought cheaper before' pops up when a rate is higher than an earlier purchase of the same medicine.",
+     "mr": "त्याच औषधाच्या आधीच्या खरेदीपेक्षा रेट जास्त असेल तर 'Bought cheaper before' पॉपअप येतो."
+    },
+    {
+     "en": "Column Visibility (Layout & Lists) does the same for every table in the app.",
+     "mr": "Column Visibility (Layout & Lists) हेच काम अ‍ॅपमधल्या प्रत्येक टेबलासाठी करतं."
+    }
+   ],
+   "sell": {
+    "en": "Fewer boxes, fewer mistakes, faster purchase entry by any staff member.",
+    "mr": "कमी बॉक्स, कमी चुका, कोणत्याही स्टाफकडून खरेदी लवकर भरते."
+   },
+   "pitch": {
+    "en": "Ask which columns of their distributor bill they actually copy. Hide the rest in front of them.",
+    "mr": "डिस्ट्रिब्युटरच्या बिलातले कोणते कॉलम खरंच भरता ते विचारा. बाकीचे त्यांच्यासमोरच लपवा."
    }
   },
   {
@@ -640,6 +985,181 @@
     "mr": "गेल्या वर्षी किती एक्स्पायर्ड माल वाया गेला ते विचारा. बहुतेक 'माहीत नाही' म्हणतात. तीच विक्रीची संधी."
    },
    "cols": true
+  },
+  {
+   "id": "merge",
+   "kind": "screen",
+   "shot": "merge_c.png",
+   "title": {
+    "en": "Merge medicines — one name, one stock",
+    "mr": "औषधं एकत्र करा — एक नाव, एक स्टॉक"
+   },
+   "what": {
+    "en": "Old data and typing produce the same medicine under two spellings — DOLO 650 and DOLO-650 — each with its own stock. Merge medicines (Inventory) lists such pairs, lets the shop pick the name to keep, and moves batches, stock and history under it. Nothing is deleted; bills still open.",
+    "mr": "जुना डेटा आणि टायपिंगमुळे एकच औषध दोन स्पेलिंगमध्ये येतं — DOLO 650 आणि DOLO-650 — प्रत्येकाचा वेगळा स्टॉक. Merge medicines (Inventory) अशा जोड्या दाखवतं, ठेवायचं नाव निवडू देतं आणि बॅच, स्टॉक, हिस्ट्री त्याखाली आणतं. काहीही डिलीट होत नाही; बिलं उघडतात."
+   },
+   "steps": [
+    {
+     "en": "Search by medicine name or batch; the same batch number under two names is the usual sign.",
+     "mr": "औषधाचं नाव किंवा बॅचने शोधा; एकच बॅच नंबर दोन नावांखाली ही नेहमीची खूण."
+    },
+    {
+     "en": "Type a medicine's shelf count in the box to correct stock while merging.",
+     "mr": "मर्ज करताना शेल्फवरची मोजणी बॉक्समध्ये टाइप करून स्टॉक दुरुस्त करा."
+    },
+    {
+     "en": "Hidden duplicate rows holding old stock never jump back into the count after a purchase.",
+     "mr": "जुना स्टॉक धरून बसलेल्या लपलेल्या दुप्पट ओळी खरेदीनंतर मोजणीत पुन्हा उडी मारत नाहीत."
+    }
+   ],
+   "sell": {
+    "en": "Stock on screen equals stock on the shelf — the first thing an owner stops trusting in other software.",
+    "mr": "स्क्रीनवरचा स्टॉक = शेल्फवरचा स्टॉक — दुसऱ्या सॉफ्टवेअरमध्ये मालकाचा सगळ्यात आधी विश्वास इथेच उडतो."
+   },
+   "pitch": {
+    "en": "Ask: 'Does your software show one medicine twice?' Everyone says yes. Show the merge.",
+    "mr": "विचारा: 'तुमच्या सॉफ्टवेअरमध्ये एकच औषध दोनदा दिसतं का?' सगळे हो म्हणतात. मर्ज दाखवा."
+   }
+  },
+  {
+   "id": "opening_stock",
+   "kind": "screen",
+   "shot": "opening_stock.png",
+   "title": {
+    "en": "Opening stock — the shelf as it is on day one",
+    "mr": "ओपनिंग स्टॉक — पहिल्या दिवशीचं शेल्फ"
+   },
+   "what": {
+    "en": "For the stock a shop already has when it starts: type the name, and the row fills from the shop's list or the 3.9-lakh master (pack, MRP, GST, schedule); add batch, expiry and quantity; Add to list; repeat; Add to Inventory. No supplier, no purchase bill, no payment is invented. The same rows can be pasted as CSV, or typed on the phone with the Satpuda Loader app and sent by QR.",
+    "mr": "दुकान सुरू होताना आधीच असलेल्या स्टॉकसाठी: नाव टाइप करा, ओळ दुकानाच्या यादीतून किंवा ३.९ लाखांच्या मास्टरमधून भरते (पॅक, MRP, GST, शेड्यूल); बॅच, एक्स्पायरी, नग टाका; Add to list; पुन्हा; Add to Inventory. सप्लायर, खरेदी बिल, पेमेंट काहीही खोटं बनत नाही. त्याच ओळी CSV म्हणून पेस्ट करता येतात, किंवा फोनवर Satpuda Loader अ‍ॅपमध्ये टाइप करून QR ने पाठवता येतात."
+   },
+   "steps": [
+    {
+     "en": "Settings → Import → Opening Stock. Same name + same batch again = updated, not doubled.",
+     "mr": "Settings → Import → Opening Stock. तेच नाव + तोच बॅच पुन्हा = अपडेट, दुप्पट नाही."
+    },
+    {
+     "en": "Tablets are entered as strips plus loose pieces, the way the shelf is counted.",
+     "mr": "गोळ्या स्ट्रिप अधिक सुट्या अशा भरतात, शेल्फ मोजतात तसंच."
+    },
+    {
+     "en": "Batches entered as opening stock can be billed on any date — no 'bought after sold' error.",
+     "mr": "ओपनिंग स्टॉक म्हणून भरलेले बॅच कोणत्याही तारखेला बिल करता येतात — 'विकल्यानंतर घेतलं' अशी चूक नाही."
+    }
+   ],
+   "sell": {
+    "en": "A shop with no old software is live in an afternoon: two people, one phone, one PC.",
+    "mr": "जुनं सॉफ्टवेअर नसलेलं दुकान एका दुपारीत सुरू: दोन माणसं, एक फोन, एक PC."
+   },
+   "pitch": {
+    "en": "For a shop coming from a register, say: 'Your boy types the shelf on the phone while you keep billing on the PC.'",
+    "mr": "वहीवरून येणाऱ्या दुकानाला सांगा: 'तुमचा मुलगा फोनवर शेल्फ टाइप करतो, तुम्ही PC वर बिलिंग चालू ठेवता.'"
+   }
+  },
+  {
+   "id": "shelf",
+   "kind": "screen",
+   "shot": "shelf.png",
+   "title": {
+    "en": "Shelf Management — rack, section, box",
+    "mr": "शेल्फ व्यवस्थापन — रॅक, सेक्शन, बॉक्स"
+   },
+   "what": {
+    "en": "Name the racks, the sections under them and the boxes, then assign medicines to a place. With 'Show location on medicine lists' on, the sales search and inventory show the location next to the name, so a new helper finds the strip without asking.",
+    "mr": "रॅक, त्याखालचे सेक्शन आणि बॉक्स यांना नावं द्या, मग औषधांना जागा द्या. 'Show location on medicine lists' सुरू केलं की सेल्सचा शोध आणि इन्व्हेंटरी नावाशेजारी जागा दाखवतात — नवीन मदतनीस न विचारता स्ट्रिप शोधतो."
+   },
+   "steps": [
+    {
+     "en": "+ Rack, + Section, + Box build the structure once; it is the shop's own naming (A1, Fridge, Counter drawer).",
+     "mr": "+ Rack, + Section, + Box ने रचना एकदाच; नावं दुकानाचीच (A1, फ्रिज, काउंटर ड्रॉवर)."
+    },
+    {
+     "en": "Select a place, tick medicines, Assign. One medicine can sit in one place.",
+     "mr": "जागा निवडा, औषधं टिक करा, Assign. एक औषध एका जागी."
+    },
+    {
+     "en": "The phone app shows the same location.",
+     "mr": "फोन अ‍ॅपवर तीच जागा दिसते."
+    }
+   ],
+   "sell": {
+    "en": "The owner can leave the counter to a new person for an hour.",
+    "mr": "मालक काउंटर एका तासासाठी नवीन माणसाकडे सोडू शकतो."
+   },
+   "pitch": {
+    "en": "Use with owners who complain about staff turnover. Keep it short — it is a convenience, not the reason to buy.",
+    "mr": "स्टाफ टिकत नाही अशी तक्रार करणाऱ्या मालकांकडे वापरा. थोडक्यात — ही सोय आहे, विकत घेण्याचं कारण नाही."
+   }
+  },
+  {
+   "id": "general_products",
+   "kind": "screen",
+   "shot": "general_products.png",
+   "title": {
+    "en": "General Products — the non-medicine price list",
+    "mr": "General Products — औषध नसलेल्या वस्तूंची दरयादी"
+   },
+   "what": {
+    "en": "Soap, masks, baby products, glucose, sprays — the things sold from the same counter that are not medicines. General Products keeps their name, rate and MRP as a reference list the staff can look up, without batch, expiry or schedule rules. It is a price list only: these items are not part of billing, purchase or stock.",
+    "mr": "साबण, मास्क, बेबी प्रॉडक्ट, ग्लुकोज, स्प्रे — त्याच काउंटरवरून विकल्या जाणाऱ्या पण औषध नसलेल्या वस्तू. General Products मध्ये त्यांचं नाव, रेट आणि MRP संदर्भ यादी म्हणून राहतं — स्टाफ लगेच पाहू शकतो; बॅच, एक्स्पायरी, शेड्यूलचे नियम नाहीत. ही फक्त दरयादी आहे: या वस्तू बिलिंग, खरेदी किंवा स्टॉकमध्ये धरल्या जात नाहीत."
+   },
+   "steps": [
+    {
+     "en": "Open from Home → General Products; Search filters by name.",
+     "mr": "Home → General Products मधून उघडा; Search ने नावाने गाळा."
+    },
+    {
+     "en": "Add or edit on the same page: name, rate, MRP.",
+     "mr": "त्याच पानावर जोडा किंवा बदला: नाव, रेट, MRP."
+    },
+    {
+     "en": "Useful when a helper is asked a price for an item that has no strip or batch.",
+     "mr": "स्ट्रिप किंवा बॅच नसलेल्या वस्तूची किंमत मदतनीसाला विचारली जाते तेव्हा उपयोगी."
+    }
+   ],
+   "sell": {
+    "en": "Every price the counter needs is in one place, even for items outside the medicine stock.",
+    "mr": "काउंटरला लागणारी प्रत्येक किंमत एकाच जागी, औषधाच्या स्टॉकबाहेरच्या वस्तूंचीही."
+   },
+   "pitch": {
+    "en": "Keep it to one sentence. Do not promise stock or billing for these items — it is a price list.",
+    "mr": "एका वाक्यात सांगा. या वस्तूंसाठी स्टॉक किंवा बिलिंगचं वचन देऊ नका — ही दरयादी आहे."
+   }
+  },
+  {
+   "id": "reorder",
+   "kind": "screen",
+   "shot": "reorder.png",
+   "title": {
+    "en": "Reorder — the order to the distributor",
+    "mr": "रीऑर्डर — डिस्ट्रिब्युटरला ऑर्डर"
+   },
+   "what": {
+    "en": "Low-stock medicines, grouped by the supplier they were last bought from, become order drafts. Load by Supplier shows everything that supplier usually brings; quantities default from the reorder setting and can be changed. Mark ordered, and the pending list waits for the bill.",
+    "mr": "कमी झालेली औषधं, शेवटी ज्या सप्लायरकडून घेतली त्याप्रमाणे गटात, ऑर्डरचे मसुदे होतात. Load by Supplier ने तो सप्लायर नेहमी काय आणतो ते सगळं दिसतं; नग रीऑर्डर सेटिंगमधून येतात आणि बदलता येतात. Mark ordered करा — पेंडिंग यादी बिलाची वाट पाहते."
+   },
+   "steps": [
+    {
+     "en": "New Order → Create supplier-grouped drafts: one tab per supplier from today's low stock.",
+     "mr": "New Order → Create supplier-grouped drafts: आजच्या कमी स्टॉकमधून प्रत्येक सप्लायरचा एक टॅब."
+    },
+    {
+     "en": "From Inventory, a row's Reorder button pre-fills the order with that medicine.",
+     "mr": "Inventory मधून ओळीवरचं Reorder बटण त्या औषधाने ऑर्डर आधीच भरतं."
+    },
+    {
+     "en": "The order prints or goes as PDF on WhatsApp to the distributor's salesman.",
+     "mr": "ऑर्डर छापते किंवा PDF म्हणून डिस्ट्रिब्युटरच्या सेल्समनला WhatsApp वर जाते."
+    }
+   ],
+   "sell": {
+    "en": "No more walking the shelves with a notebook before the salesman arrives.",
+    "mr": "सेल्समन येण्याआधी वही घेऊन शेल्फ फिरणं बंद."
+   },
+   "pitch": {
+    "en": "Ask what time the distributor's man comes and how the order is made today. Then show New Order.",
+    "mr": "डिस्ट्रिब्युटरचा माणूस कधी येतो आणि ऑर्डर आज कशी बनते ते विचारा. मग New Order दाखवा."
+   }
   },
   {
    "id": "returns",
@@ -1004,6 +1524,79 @@
    }
   },
   {
+   "id": "shortcuts",
+   "kind": "screen",
+   "shot": "shortcuts.png",
+   "title": {
+    "en": "Keyboard shortcuts — the whole app without a mouse",
+    "mr": "कीबोर्ड शॉर्टकट — माऊसशिवाय संपूर्ण अ‍ॅप"
+   },
+   "what": {
+    "en": "The Shortcuts tab lists every key, screen by screen: F-keys for the pages, F5 save, F7 / F8 save and print, Alt+R sales return, Alt+X return expired, Ctrl+T new tab. Print this page for the counter wall.",
+    "mr": "Shortcuts टॅबमध्ये प्रत्येक स्क्रीनची प्रत्येक की: पानांसाठी F-की, F5 सेव्ह, F7 / F8 सेव्ह आणि प्रिंट, Alt+R सेल्स रिटर्न, Alt+X एक्स्पायर्ड परत, Ctrl+T नवीन टॅब. हे पान काउंटरच्या भिंतीसाठी छापा."
+   },
+   "steps": [
+    {
+     "en": "Five keys make a bill: customer, medicine, quantity, Enter, F5.",
+     "mr": "पाच कीमध्ये बिल: ग्राहक, औषध, नग, Enter, F5."
+    },
+    {
+     "en": "The navigation bar shows each page's key next to its name until the staff knows them.",
+     "mr": "स्टाफला की लक्षात येईपर्यंत नेव्हिगेशन बारमध्ये प्रत्येक पानाची की नावाशेजारी दिसते."
+    },
+    {
+     "en": "Escape closes any popup; nothing is ever stuck.",
+     "mr": "Escape ने कोणताही पॉपअप बंद; काहीही अडकत नाही."
+    }
+   ],
+   "sell": {
+    "en": "Billing speed is what keeps the queue short on a Sunday.",
+    "mr": "रविवारी रांग छोटी ठेवते ती बिलिंगची गती."
+   },
+   "pitch": {
+    "en": "Make one bill in front of the owner without touching the mouse. Count the keys aloud.",
+    "mr": "मालकासमोर माऊसला हात न लावता एक बिल बनवा. की मोठ्याने मोजा."
+   }
+  },
+  {
+   "id": "batch_upi",
+   "kind": "two",
+   "shots": [
+    "settings_batch_picker.png",
+    "settings_upi.png"
+   ],
+   "title": {
+    "en": "Sales & Billing settings — batch picker and UPI QR",
+    "mr": "सेल्स व बिलिंग सेटिंग — बॅच पिकर आणि UPI QR"
+   },
+   "what": {
+    "en": "Batch Picker decides how batches are offered on a sale: oldest expiry first, hide batches expiring this month, show stock and MRP in the list. UPI Payment QR puts the shop's own UPI code on every bill, so a customer pays the bill or old udhari by scanning.",
+    "mr": "Batch Picker ठरवतं की बिलावर बॅच कसे दिसावेत: आधी जुनी एक्स्पायरी, या महिन्यात संपणारे बॅच लपवा, यादीत स्टॉक आणि MRP दाखवा. UPI Payment QR ने दुकानाचा स्वतःचा UPI कोड प्रत्येक बिलावर येतो — ग्राहक स्कॅन करून बिल किंवा जुनी उधारी भरतो."
+   },
+   "steps": [
+    {
+     "en": "Hide-this-month is off by default; the shop turns it on when it wants no near-expiry strip over the counter.",
+     "mr": "'या महिन्याचे लपवा' मूळ बंद; जवळची एक्स्पायरी काउंटरवरून जाऊ नये असं वाटलं की दुकान सुरू करतं."
+    },
+    {
+     "en": "Billing Layout & FY sets the bill number series and the financial year start.",
+     "mr": "Billing Layout & FY मध्ये बिल नंबर सिरीज आणि आर्थिक वर्षाची सुरुवात."
+    },
+    {
+     "en": "Sales Return and Autosave sections set the return window and how often a half bill is saved.",
+     "mr": "Sales Return आणि Autosave मध्ये रिटर्नची मुदत आणि अर्धवट बिल किती वेळाने सेव्ह व्हावं."
+    }
+   ],
+   "sell": {
+    "en": "The shop's own habits become rules the software keeps for every staff member.",
+    "mr": "दुकानाच्या सवयी सॉफ्टवेअर प्रत्येक स्टाफसाठी पाळतं असे नियम होतात."
+   },
+   "pitch": {
+    "en": "Tick 'hide expiring this month' in front of the owner and show the medicine vanish from the sales search.",
+    "mr": "मालकासमोर 'या महिन्याचे लपवा' टिक करा आणि औषध सेल्स शोधातून गायब होताना दाखवा."
+   }
+  },
+  {
    "id": "settings_data",
    "kind": "screen",
    "shot": "settings_data.png",
@@ -1036,6 +1629,44 @@
    "pitch": {
     "en": "Ask when they last took a backup. Then ask what happens to udhari records if the PC fails tonight.",
     "mr": "शेवटचा बॅकअप कधी घेतला ते विचारा. मग विचारा, आज रात्री PC बिघडला तर उधारीच्या नोंदींचं काय."
+   }
+  },
+  {
+   "id": "stores_lan",
+   "kind": "two",
+   "shots": [
+    "settings_stores.png",
+    "settings_lan.png"
+   ],
+   "title": {
+    "en": "More than one shop, more than one counter",
+    "mr": "एकापेक्षा जास्त दुकानं, एकापेक्षा जास्त काउंटर"
+   },
+   "what": {
+    "en": "Stores: one PC can hold several shops (two branches, or retail and wholesale), each with its own data, settings and bill series; switching restarts into the other store. This PC on the LAN: PCs of the same shop joined by a cable or switch work on one data set at the same moment, without internet — one Main PC, the others Counter PCs.",
+    "mr": "Stores: एका PC वर अनेक दुकानं (दोन शाखा, किंवा रिटेल आणि होलसेल), प्रत्येकाचा डेटा, सेटिंग आणि बिल सिरीज वेगळी; स्विच केलं की दुसऱ्या स्टोअरमध्ये रीस्टार्ट. This PC on the LAN: केबल किंवा स्विचने जोडलेले एकाच दुकानाचे PC एकाच क्षणी एकाच डेटावर काम करतात, इंटरनेटशिवाय — एक Main PC, बाकी Counter PC."
+   },
+   "steps": [
+    {
+     "en": "A sale on the counter PC shows on the main PC at once; bills share one series, no clashes.",
+     "mr": "काउंटर PC वरचं बिल मुख्य PC वर लगेच; बिलांची एकच सिरीज, गोंधळ नाही."
+    },
+    {
+     "en": "Connect this PC to a store on the server: a new or replaced PC pulls the shop back with its SC- key.",
+     "mr": "Connect this PC to a store on the server: नवीन किंवा बदललेला PC SC- कीने दुकान परत आणतो."
+    },
+    {
+     "en": "Startup alerts (low stock, expiry, dues) can be turned on or off per store from the same page.",
+     "mr": "स्टार्टअप अलर्ट (कमी स्टॉक, एक्स्पायरी, बाकी) त्याच पानावरून प्रत्येक स्टोअरसाठी सुरू-बंद."
+    }
+   ],
+   "sell": {
+    "en": "The software grows with the shop: a second counter or a second branch is a setting, not a new purchase.",
+    "mr": "दुकानासोबत सॉफ्टवेअर वाढतं: दुसरा काउंटर किंवा दुसरी शाखा म्हणजे सेटिंग, नवीन खरेदी नाही."
+   },
+   "pitch": {
+    "en": "Ask about a second counter or a second shop only after the first sale is agreed. Quote the second-PC price from the office sheet.",
+    "mr": "दुसरा काउंटर किंवा दुसरं दुकान याबद्दल पहिली विक्री ठरल्यावरच विचारा. दुसऱ्या PC ची किंमत ऑफिसच्या दरपत्रकातून."
    }
   },
   {

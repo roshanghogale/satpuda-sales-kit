@@ -5,7 +5,7 @@ python build.py --shop     -> also *_SHOP.pdf editions without the pitch boxes (
 Rendering: Microsoft Edge headless print-to-pdf (Devanagari via Nirmala UI).
 Letterhead: brand/letterhead.pdf -> brand/letterhead.png (rasterized once, used as page background).
 """
-import html, json, os, subprocess, sys
+import html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -79,6 +79,8 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: .2
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
 .two img { width: 100%%; border: 1px solid #d7deea; border-radius: 3mm; box-shadow: 0 1.5mm 4mm rgba(20,40,80,.10); background: #fff; }
 .two.stack { display: flex; flex-direction: column; gap: 3mm; }
+.blk { display: block; }
+.contd { font-size: 9pt; color: #7d8aa0; margin: 0 0 3mm; }
 .kv { width: 100%%; border-collapse: separate; border-spacing: 0 1.2mm; font-size: 9.6pt; margin-top: 1mm; }
 .kv td { padding: 2mm 3mm; vertical-align: top; background: #f4f7fc; line-height: 1.4; }
 .kv td:first-child { font-weight: 700; width: 30%%; color: #1f4fa3; border-radius: 2.5mm 0 0 2.5mm; background: #e9effa; }
@@ -103,9 +105,74 @@ def img_tag(name, cls="shot"):
     return f'<img class="{cls}" src="{furl(path)}">'
 
 
-def render(lang, with_pitch):
+def page_blocks(pg, lang, with_pitch, L):
+    """The content blocks of one page in order (picture, what, steps, table, sell, pitch)."""
+    out = []
+    kind = pg.get("kind", "screen")
+    if kind == "screen":
+        out.append(img_tag(pg["shot"]))
+    elif kind == "two":
+        out.append("<div class='two" + (" stack" if pg.get("stack") else "") + "'>" + "".join(img_tag(s, "") for s in pg["shots"]) + "</div>")
+    elif kind == "small":
+        out.append(img_tag(pg["shot"], "shot small"))
+    if pg.get("what"):
+        out.append(f"<div class='what'>{esc(t(pg['what'], lang))}</div>")
+    if pg.get("steps"):
+        out.append(f"<h2>{L['steps']}</h2><ol class='steps'>" + "".join(f"<li>{esc(t(s, lang))}</li>" for s in pg["steps"]) + "</ol>")
+    if pg.get("table"):
+        out.append("<table class='kv'>" + "".join(f"<tr><td>{esc(t(k, lang))}</td><td>{esc(t(v, lang))}</td></tr>" for k, v in pg["table"]) + "</table>")
+    if pg.get("sell"):
+        out.append(f"<div class='card sell'><b>{L['sell']}:</b> {esc(t(pg['sell'], lang))}</div>")
+    if with_pitch and pg.get("pitch"):
+        out.append(f"<div class='card pitch'><b>{L['pitch']}:</b> {esc(t(pg['pitch'], lang))}</div>")
+    return out
+
+
+CONTENT_BOTTOM_MM = 261  # the letterhead footer strip starts ~262 mm from the top
+
+
+def measure(html_path):
+    """[[bottom_mm of each .blk] per .page] via Playwright (D:/video-lab/node_modules)."""
+    js = os.path.join(ROOT, "out", "_measure.json")
+    subprocess.run(["node", os.path.join(ROOT, "measure.mjs"), html_path, js], check=True, capture_output=True, timeout=120)
+    return json.load(open(js, encoding="utf-8"))
+
+
+def find_splits(lang, with_pitch):
+    """{page id: [block indexes where a new page starts]} so that no block crosses CONTENT_BOTTOM_MM.
+    The picture always stays on the first page; later blocks move whole to a continuation page."""
+    splits = {}
+    for _round in range(3):
+        doc = render(lang, with_pitch, splits)
+        hp = os.path.join(ROOT, "out", f"_measure_{lang}.html")
+        open(hp, "w", encoding="utf-8").write(doc)
+        bottoms = measure(hp)
+        ids = re.findall(r"<div class='page' data-id='([^']+)' data-part='(\d+)'", doc)
+        changed = False
+        for (pid, part), bl in zip(ids, bottoms[2:]):
+            over = [i for i, b in enumerate(bl) if b > CONTENT_BOTTOM_MM]
+            if not over:
+                continue
+            first = max(over[0], 1)  # never split before the picture
+            if first >= len(bl):
+                continue
+            pg = next(p for p in PAGES["pages"] if p["id"] == pid)
+            if first == len(bl) - 1 and len(bl) >= 4 and with_pitch and pg.get("sell") and pg.get("pitch"):
+                first -= 1  # take the green card along, so the continued page is not one lone card
+            # block index within the whole page = offset of this part + first
+            offset = (splits.get(pid, [0, 0])[int(part) - 1] if int(part) else 0)
+            cut = offset + first
+            lst = splits.setdefault(pid, [])
+            if cut not in lst:
+                lst.append(cut); lst.sort(); changed = True
+        if not changed:
+            break
+    return splits
+
+
+def render(lang, with_pitch, splits=None):
     L = {"en": {"steps": "How the shop uses it", "sell": "Why shops like it",
-                "pitch": "How to show it at the counter", "toc": "Contents", "page": "Page",
+                "pitch": "How to show it at the counter", "toc": "Contents", "page": "Page", "contd": "(continued)",
                 "chips": ["PC app", "Works offline", "Retail + wholesale", "GST + Drug Inspector reports"],
                 "feat": [("No AMC", "One-time price for the PC software."),
                          ("Offline first", "Billing never waits for the net."),
@@ -114,7 +181,7 @@ def render(lang, with_pitch):
                          ("Old data in", "Micropro / PharmaZip / Medivision loaded."),
                          ("Local team", "Setup, training and updates included.")]},
          "mr": {"steps": "दुकानात कसं वापरतात", "sell": "दुकानदारांना हे का आवडतं",
-                "pitch": "काउंटरवर कसं दाखवायचं", "toc": "अनुक्रमणिका", "page": "पान",
+                "pitch": "काउंटरवर कसं दाखवायचं", "toc": "अनुक्रमणिका", "page": "पान", "contd": "(पुढे)",
                 "chips": ["PC अ‍ॅप", "ऑफलाइन चालतं", "रिटेल + होलसेल", "GST + ड्रग इन्स्पेक्टर रिपोर्ट"],
                 "feat": [("AMC नाही", "PC सॉफ्टवेअरची किंमत एकदाच."),
                          ("ऑफलाइन फर्स्ट", "बिलिंग नेटसाठी कधीच थांबत नाही."),
@@ -137,26 +204,21 @@ def render(lang, with_pitch):
     out.append("</ol></div>")
     n = 2
     for pg in PAGES["pages"]:
-        n += 1
-        out.append(f"<div class='page'><div class='top'><h1>{esc(t(pg['title'], lang))}</h1><span class='num'>{L['page']} {n}</span></div>")
-        kind = pg.get("kind", "screen")
-        if kind == "screen":
-            out.append(img_tag(pg["shot"]))
-        elif kind == "two":
-            out.append("<div class='two" + (" stack" if pg.get("stack") else "") + "'>" + "".join(img_tag(s, "") for s in pg["shots"]) + "</div>")
-        elif kind == "small":
-            out.append(img_tag(pg["shot"], "shot small"))
-        if pg.get("what"):
-            out.append(f"<div class='what'>{esc(t(pg['what'], lang))}</div>")
-        if pg.get("steps"):
-            out.append(f"<h2>{L['steps']}</h2><ol class='steps'>" + "".join(f"<li>{esc(t(s, lang))}</li>" for s in pg["steps"]) + "</ol>")
-        if pg.get("table"):
-            out.append("<table class='kv'>" + "".join(f"<tr><td>{esc(t(k, lang))}</td><td>{esc(t(v, lang))}</td></tr>" for k, v in pg["table"]) + "</table>")
-        if pg.get("sell"):
-            out.append(f"<div class='card sell'><b>{L['sell']}:</b> {esc(t(pg['sell'], lang))}</div>")
-        if with_pitch and pg.get("pitch"):
-            out.append(f"<div class='card pitch'><b>{L['pitch']}:</b> {esc(t(pg['pitch'], lang))}</div>")
-        out.append(f"<div class='meta'><span>{esc(t(meta['footer'], lang))}</span><span class='pg'>{n}</span></div></div>")
+        blocks = page_blocks(pg, lang, with_pitch, L)
+        parts = [blocks]
+        if splits is not None:
+            parts = []
+            cut = splits.get(pg["id"], [])
+            start = 0
+            for c in cut:
+                parts.append(blocks[start:c]); start = c
+            parts.append(blocks[start:])
+        for i, part in enumerate(parts):
+            n += 1
+            title = esc(t(pg['title'], lang)) + (" " + L["contd"] if i else "")
+            out.append(f"<div class='page' data-id='{pg['id']}' data-part='{i}'><div class='top'><h1>{title}</h1><span class='num'>{L['page']} {n}</span></div>")
+            out.extend(f"<div class='blk'>{b}</div>" for b in part)
+            out.append(f"<div class='meta'><span>{esc(t(meta['footer'], lang))}</span><span class='pg'>{n}</span></div></div>")
     out.append("</body></html>")
     return "\n".join(out)
 
@@ -170,7 +232,7 @@ def to_pdf(html_path, pdf_path):
 def preview(lang, idx, out_png):
     """Rasterize one page (0 = cover, 1 = contents, 2.. = pages) for a visual check. out_png must be absolute."""
     ensure_letterhead()
-    doc = render(lang, True)
+    doc = render(lang, True, find_splits(lang, True))
     head, body = doc.split("<body>", 1)
     pages = body.split("<div class='page")
     page_html = "<div class='page" + pages[idx + 1]
@@ -190,6 +252,8 @@ if __name__ == "__main__":
         for pitch in ([True, False] if shop else [True]):
             name = f"Satpuda_Core_PC_Guide_{lang.upper()}{'' if pitch else '_SHOP'}"
             hp = os.path.join(ROOT, "out", name + ".html")
-            open(hp, "w", encoding="utf-8").write(render(lang, pitch))
+            splits = find_splits(lang, pitch)
+            if splits: print("  continued pages:", splits)
+            open(hp, "w", encoding="utf-8").write(render(lang, pitch, splits))
             to_pdf(hp, os.path.join(ROOT, "out", name + ".pdf"))
             print("built", name + ".pdf")

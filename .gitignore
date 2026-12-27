@@ -4,3 +4,4 @@ dbg*.mjs
 explore*.mjs
 node_modules/
 __pycache__/
+shots/_*
