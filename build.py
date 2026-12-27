@@ -73,9 +73,10 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: .2
 .cover .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 10mm; }
 .cover .feat div { background: #fff; border: 1px solid #dde4ef; border-radius: 3mm; padding: 3mm 3.5mm; font-size: 9.2pt; line-height: 1.35; color: #1b2636; box-shadow: 0 1mm 3mm rgba(20,40,80,.06); }
 .cover .feat b { display: block; color: #1f4fa3; font-size: 10pt; margin-bottom: .8mm; }
-.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 6mm; list-style: none; margin: 0; padding: 0; counter-reset: tc; }
-.toc li { counter-increment: tc; font-size: 9.8pt; line-height: 1.3; padding: 1.6mm 2mm 1.6mm 9mm; position: relative; border-bottom: 1px solid #e6ebf3; }
-.toc li::before { content: counter(tc); position: absolute; left: 0; top: 1.6mm; width: 6mm; text-align: right; color: #1299c4; font-weight: 700; font-size: 9pt; }
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: .6mm 6mm; list-style: none; margin: 0; padding: 0; counter-reset: tc; }
+.toc .pn { float: right; color: #1f4fa3; font-weight: 700; margin-left: 2mm; }
+.toc li { counter-increment: tc; font-size: 9pt; line-height: 1.25; padding: 1.1mm 1.5mm 1.1mm 8mm; position: relative; border-bottom: 1px solid #e6ebf3; }
+.toc li::before { content: counter(tc); position: absolute; left: 0; top: 1.1mm; width: 5.5mm; text-align: right; color: #1299c4; font-weight: 700; font-size: 9pt; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: start; }
 .two img { width: 100%%; border: 1px solid #d7deea; border-radius: 3mm; box-shadow: 0 1.5mm 4mm rgba(20,40,80,.10); background: #fff; }
 .two.stack { display: flex; flex-direction: column; gap: 3mm; }
@@ -138,20 +139,35 @@ def measure(html_path):
     return json.load(open(js, encoding="utf-8"))
 
 
+def check_fit(doc_html_path):
+    """Return [(page index, bottom mm)] for pages whose content reaches past CONTENT_BOTTOM_MM (all pages)."""
+    bottoms = measure(doc_html_path)
+    return [(i, max(b)) for i, b in enumerate(bottoms) if b and max(b) > CONTENT_BOTTOM_MM]
+
+
 def find_splits(lang, with_pitch):
     """{page id: [block indexes where a new page starts]} so that no block crosses CONTENT_BOTTOM_MM.
     The picture always stays on the first page; later blocks move whole to a continuation page."""
     splits = {}
-    for _round in range(3):
+    for _round in range(5):
         doc = render(lang, with_pitch, splits)
         hp = os.path.join(ROOT, "out", f"_measure_{lang}.html")
         open(hp, "w", encoding="utf-8").write(doc)
         bottoms = measure(hp)
         ids = re.findall(r"<div class='page' data-id='([^']+)' data-part='(\d+)'", doc)
         changed = False
-        for (pid, part), bl in zip(ids, bottoms[2:]):
+        for (pid, part), bl in zip(ids, bottoms[1:]):
             over = [i for i, b in enumerate(bl) if b > CONTENT_BOTTOM_MM]
             if not over:
+                continue
+            if pid == "__toc__":
+                # one block holding the whole list: move the entries that do not fit to the next page
+                n_items = len(PAGES["pages"]) - (splits.get("__toc__", [0])[-1] if splits.get("__toc__") else 0)
+                rows_fit = max(2, int(n_items * (CONTENT_BOTTOM_MM - 60) / max(bl[0] - 60, 1)) // 2 * 2)
+                base = splits.get("__toc__", [0])[-1] if splits.get("__toc__") else 0
+                cut = base + rows_fit
+                if cut < len(PAGES["pages"]) and cut not in splits.setdefault("__toc__", []):
+                    splits["__toc__"].append(cut); splits["__toc__"].sort(); changed = True
                 continue
             first = max(over[0], 1)  # never split before the picture
             if first >= len(bl):
@@ -197,11 +213,22 @@ def render(lang, with_pitch, splits=None):
     out.append(f"<div class='page cover'><div class='hero'><h1>{esc(t(meta['title'], lang))}</h1><h2>{esc(t(meta['subtitle'], lang))}</h2>"
                f"<p>{esc(t(meta['cover_text'], lang))}</p><div class='chips'>{chips}</div></div>"
                f"<div class='feat'>{feat}</div><div class='tag'>{esc(t(meta['cover_tag'], lang))}</div></div>")
-    # toc
-    out.append(f"<div class='page'><div class='top'><h1>{L['toc']}</h1></div><ol class='toc'>")
+    # toc (split over pages when the list would reach the footer; see find_splits)
+    cuts = (splits or {}).get("__toc__", [])
+    toc_pages = len(cuts) + 1
+    pn, titles = 1 + toc_pages, []
     for pg in PAGES["pages"]:
-        out.append(f"<li>{esc(t(pg['title'], lang))}</li>")
-    out.append("</ol></div>")
+        pn += 1
+        titles.append(f"{esc(t(pg['title'], lang))}<span class='pn'>{pn}</span>")
+        pn += len((splits or {}).get(pg["id"], []))
+    chunks, start = [], 0
+    for c in cuts:
+        chunks.append(titles[start:c]); start = c
+    chunks.append(titles[start:])
+    for i, chunk in enumerate(chunks):
+        first = sum(len(ch) for ch in chunks[:i])
+        out.append(f"<div class='page' data-id='__toc__' data-part='{i}'><div class='top'><h1>{L['toc']}{' ' + L['contd'] if i else ''}</h1></div>")
+        out.append(f"<div class='blk'><ol class='toc' style='counter-reset: tc {first}'>" + "".join(f"<li>{x}</li>" for x in chunk) + "</ol></div></div>")
     n = 2
     for pg in PAGES["pages"]:
         blocks = page_blocks(pg, lang, with_pitch, L)

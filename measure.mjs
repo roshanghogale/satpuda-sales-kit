@@ -12,7 +12,11 @@ const res = await p.evaluate(() => {
   const mm = 96 / 25.4;
   return [...document.querySelectorAll('.page')].map((pg) => {
     const top = pg.getBoundingClientRect().top;
-    return [...pg.querySelectorAll(':scope > .blk')].map((el) => +((el.getBoundingClientRect().bottom - top) / mm).toFixed(1));
+    const blk = [...pg.querySelectorAll(':scope > .blk')].map((el) => +((el.getBoundingClientRect().bottom - top) / mm).toFixed(1));
+    if (blk.length) return blk;
+    // cover and any page without blocks: deepest content bottom (footer line .meta excluded)
+    let mx = 0; for (const el of pg.querySelectorAll('*')) { if (el.closest('.meta')) continue; mx = Math.max(mx, el.getBoundingClientRect().bottom - top); }
+    return [+(mx / mm).toFixed(1)];
   });
 });
 require('fs').writeFileSync(outJson, JSON.stringify(res));
