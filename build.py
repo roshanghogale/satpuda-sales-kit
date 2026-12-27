@@ -33,8 +33,14 @@ CSS = """
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Nirmala UI', 'Segoe UI', Arial, sans-serif; color: #1b2636; }
-.page { width: 210mm; height: 297mm; padding: 51mm 16mm 38mm; page-break-after: always; position: relative; overflow: hidden;
-        background: url('%(lh)s') no-repeat 0 0 / 210mm 297mm; }
+.page { width: 210mm; height: 297mm; padding: 24mm 16mm 16mm; page-break-after: always; position: relative; overflow: hidden; background: #fff; }
+.hdr { position: absolute; top: 0; left: 0; right: 0; height: 19.5mm; border-bottom: 0.5mm solid #1f4fa3; }
+.hdr img { position: absolute; left: 14mm; top: 3.5mm; height: 13mm; }
+.hdr .co { position: absolute; right: 16mm; top: 5mm; text-align: right; line-height: 1.3; }
+.hdr .co b { display: block; font-size: 10.5pt; color: #1b1f8a; letter-spacing: .02em; }
+.hdr .co span { font-size: 8pt; color: #1299c4; font-weight: 700; }
+.ftr { position: absolute; left: 16mm; right: 16mm; bottom: 7mm; border-top: 0.4mm solid #1f4fa3; padding-top: 1.4mm; font-size: 7.4pt; color: #1b2636; display: flex; justify-content: space-between; white-space: nowrap; }
+.ftr .mail { color: #1f4fa3; }
 .page:last-child { page-break-after: auto; }
 .top { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4mm;
        background: linear-gradient(90deg, #2b1c7a 0%%, #1f4fa3 55%%, #1299c4 100%%); color: #fff;
@@ -58,9 +64,9 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: .2
 .pitch { background: #fff4e3; border: 1px solid #f4d6a6; }
 .pitch::before { content: '\\27A4'; background: #e4891a; }
 .card b { color: #14203a; }
-.meta { position: absolute; bottom: 31.5mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.8pt; color: #7d8aa0; }
+.meta { position: absolute; bottom: 14.5mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.8pt; color: #7d8aa0; }
 .meta .pg { background: #eef2f9; color: #1f4fa3; border-radius: 10mm; padding: .8mm 3mm; font-weight: 700; }
-.cover { padding: 62mm 18mm 40mm; }
+.cover { padding: 62mm 18mm 40mm; background: #fff url('%(lh)s') no-repeat 0 0 / 210mm 297mm; }
 .hero { background: linear-gradient(135deg, #2b1c7a 0%%, #1f4fa3 55%%, #1299c4 100%%); color: #fff; border-radius: 6mm; padding: 16mm 14mm 14mm;
         box-shadow: 0 6mm 14mm rgba(31,79,163,.28); }
 .hero h1 { font-size: 34pt; margin: 0 0 3mm; line-height: 1.1; }
@@ -129,7 +135,11 @@ def page_blocks(pg, lang, with_pitch, L):
     return out
 
 
-CONTENT_BOTTOM_MM = 261  # the letterhead footer strip starts ~262 mm from the top
+CONTENT_BOTTOM_MM = 279  # inner pages: slim brand strip top and bottom instead of the full letterhead (cover only)
+HDR = ("<div class='hdr'><img src='" + furl(os.path.join(ROOT, 'brand', 'logo.png')) + "'><div class='co'><b>SATPUDA CORE PRIVATE LIMITED</b>"
+       "<span>BILLING | MANAGEMENT | SIMPLIFIED &nbsp;·&nbsp; www.satpudacore.in</span></div></div>")
+FTR = ("<div class='ftr'><span>+91-93254 85954 / +91-70588 74807 &nbsp;·&nbsp; <span class='mail'>satpudacoreprivatelimited@gmail.com</span></span>"
+       "<span>783 Jalgaon Jamod, Wadshingi, Jalgaon, Buldhana-443402, Maharashtra</span></div>")
 
 
 def measure(html_path):
@@ -227,8 +237,8 @@ def render(lang, with_pitch, splits=None):
     chunks.append(titles[start:])
     for i, chunk in enumerate(chunks):
         first = sum(len(ch) for ch in chunks[:i])
-        out.append(f"<div class='page' data-id='__toc__' data-part='{i}'><div class='top'><h1>{L['toc']}{' ' + L['contd'] if i else ''}</h1></div>")
-        out.append(f"<div class='blk'><ol class='toc' style='counter-reset: tc {first}'>" + "".join(f"<li>{x}</li>" for x in chunk) + "</ol></div></div>")
+        out.append(f"<div class='page' data-id='__toc__' data-part='{i}'>{HDR}<div class='top'><h1>{L['toc']}{' ' + L['contd'] if i else ''}</h1></div>")
+        out.append(f"<div class='blk'><ol class='toc' style='counter-reset: tc {first}'>" + "".join(f"<li>{x}</li>" for x in chunk) + f"</ol></div>{FTR}</div>")
     n = 2
     for pg in PAGES["pages"]:
         blocks = page_blocks(pg, lang, with_pitch, L)
@@ -243,9 +253,9 @@ def render(lang, with_pitch, splits=None):
         for i, part in enumerate(parts):
             n += 1
             title = esc(t(pg['title'], lang)) + (" " + L["contd"] if i else "")
-            out.append(f"<div class='page' data-id='{pg['id']}' data-part='{i}'><div class='top'><h1>{title}</h1><span class='num'>{L['page']} {n}</span></div>")
+            out.append(f"<div class='page' data-id='{pg['id']}' data-part='{i}'>{HDR}<div class='top'><h1>{title}</h1><span class='num'>{L['page']} {n}</span></div>")
             out.extend(f"<div class='blk'>{b}</div>" for b in part)
-            out.append(f"<div class='meta'><span>{esc(t(meta['footer'], lang))}</span><span class='pg'>{n}</span></div></div>")
+            out.append(f"<div class='meta'><span>{esc(t(meta['footer'], lang))}</span><span class='pg'>{n}</span></div>{FTR}</div>")
     out.append("</body></html>")
     return "\n".join(out)
 
