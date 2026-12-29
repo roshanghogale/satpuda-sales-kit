@@ -240,8 +240,11 @@ def render(lang, with_pitch, splits=None):
     # cover
     chips = "".join(f"<span class='chip'>{esc(c)}</span>" for c in L["chips"])
     feat = "".join(f"<div><b>{esc(a)}</b>{esc(b)}</div>" for a, b in L["feat"])
-    out.append(f"<div class='page cover'><div class='hero'><h1>{esc(t(meta['title'], lang))}</h1><h2>{esc(t(meta['subtitle'], lang))}</h2>"
-               f"<p>{esc(t(meta['cover_text'], lang))}</p><div class='chips'>{chips}</div></div>"
+    # the shop edition (no pitch boxes) may carry its own cover wording: meta.subtitle_shop / cover_text_shop
+    sub = meta.get("subtitle_shop") if not with_pitch and meta.get("subtitle_shop") else meta["subtitle"]
+    cov = meta.get("cover_text_shop") if not with_pitch and meta.get("cover_text_shop") else meta["cover_text"]
+    out.append(f"<div class='page cover'><div class='hero'><h1>{esc(t(meta['title'], lang))}</h1><h2>{esc(t(sub, lang))}</h2>"
+               f"<p>{esc(t(cov, lang))}</p><div class='chips'>{chips}</div></div>"
                f"<div class='feat'>{feat}</div><div class='tag'>{esc(t(meta['cover_tag'], lang))}</div></div>")
     # toc (split over pages when the list would reach the footer; see find_splits)
     cuts = (splits or {}).get("__toc__", [])

@@ -16,9 +16,9 @@
    "hi": "सेल्सपर्सन के लिए फ़ील्ड गाइड: दुकान के अपने PC पर वेबसाइट से इंस्टॉलर डाउनलोड कीजिए, दस मिनट में इंस्टॉल कीजिए, 3 दिन का मुफ़्त डेमो शुरू कीजिए, और बीस मिनट में दुकान को उसके अपने बिल, स्टॉक और उधारी दिखाइए। हर पेज पर वह स्क्रीन है जो सेल्सपर्सन को दिखेगी, उस पर क्या करना है, और क्या बोलना है।"
   },
   "cover_tag": {
-   "en": "Satpuda Core Private Limited · Install & demo guide · 28 December 2026",
-   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · इन्स्टॉल आणि डेमो मार्गदर्शक · २८ डिसेंबर २०२६",
-   "hi": "Satpuda Core Private Limited · Install और डेमो गाइड · 28 दिसंबर 2026"
+   "en": "Satpuda Core Private Limited · Install & demo guide · 29 December 2026",
+   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · इन्स्टॉल आणि डेमो मार्गदर्शक · २९ डिसेंबर २०२६",
+   "hi": "Satpuda Core Private Limited · Install और डेमो गाइड · 29 दिसंबर 2026"
   },
   "footer": {
    "en": "Satpuda Core Private Limited · satpudacore.in · WhatsApp +91 93254 85954",
@@ -137,6 +137,16 @@
      ]
     ]
    }
+  },
+  "subtitle_shop": {
+   "en": "Install from satpudacore.in and try the 3-day demo — step by step",
+   "mr": "satpudacore.in वरून इन्स्टॉल करून ३ दिवसांचा डेमो वापरून पाहा — पायरी पायरीने",
+   "hi": "satpudacore.in से install कीजिए और 3 दिन का डेमो आज़माइए — एक-एक स्टेप"
+  },
+  "cover_text_shop": {
+   "en": "For the shop: download the installer from satpudacore.in on your own PC, install it in ten minutes, and the 3-day free demo starts by itself. Then try it on your own medicines — a bill, a purchase, stock and expiry, udhari, GST. Every page shows the screen you will see, what to do on it and why it matters.",
+   "mr": "दुकानासाठी: तुमच्याच PC वर satpudacore.in वरून इन्स्टॉलर उतरवा, दहा मिनिटांत इन्स्टॉल करा, आणि ३ दिवसांचा मोफत डेमो आपोआप सुरू होतो. मग तुमच्याच औषधांवर वापरून पाहा — एक बिल, एक खरेदी, स्टॉक आणि एक्सपायरी, उधारी, GST. प्रत्येक पानावर तुम्हाला दिसणारी स्क्रीन, तिथे काय करायचं आणि ते का महत्त्वाचं हे दिलं आहे.",
+   "hi": "दुकान के लिए: अपने ही PC पर satpudacore.in से इंस्टॉलर डाउनलोड कीजिए, दस मिनट में इंस्टॉल कीजिए, और 3 दिन का मुफ़्त डेमो अपने-आप शुरू हो जाता है. फिर अपनी ही दवाओं पर आज़माइए — एक बिल, एक खरीद, स्टॉक और एक्सपायरी, उधारी, GST. हर पेज पर वह स्क्रीन है जो आपको दिखेगी, उस पर क्या करना है और यह क्यों ज़रूरी है."
   }
  },
  "pages": [
@@ -243,9 +253,9 @@
     "hi": "स्टेप 1 — satpudacore.in से इंस्टॉलर डाउनलोड कीजिए"
    },
    "what": {
-    "en": "On the shop's PC open Chrome or Edge, go to satpudacore.in and click Downloads in the top menu. The first box is 'SatpudaCore Medical Management – Windows 10 / 11'. Its Download button fetches SatpudaCoreInstaller.exe, about 2 MB. The page shows the current version number at the top; the installer always fetches the latest release, so there is nothing to choose.",
-    "mr": "दुकानाच्या PC वर Chrome किंवा Edge उघडा, satpudacore.in वर जा आणि वरच्या मेनूतलं Downloads दाबा. पहिला बॉक्स 'SatpudaCore Medical Management – Windows 10 / 11'. त्याचं Download बटण SatpudaCoreInstaller.exe उतरवतं, सुमारे 2 MB. पानाच्या वर चालू व्हर्जन नंबर दिसतो; इन्स्टॉलर नेहमी ताजी रिलीज आणतो, त्यामुळे निवडायचं काही नसतं.",
-    "hi": "दुकान के PC पर Chrome या Edge खोलें, satpudacore.in पर जाएँ और ऊपर के मेनू में Downloads पर क्लिक करें. पहला बॉक्स 'SatpudaCore Medical Management – Windows 10 / 11' है. उसका Download बटन SatpudaCoreInstaller.exe उतारता है, लगभग 2 MB. पेज के ऊपर मौजूदा वर्ज़न नंबर दिखता है; इंस्टॉलर हमेशा सबसे नई रिलीज़ लाता है, इसलिए कुछ चुनना नहीं पड़ता."
+    "en": "On the shop's PC open Chrome or Edge, go to satpudacore.in and click Downloads in the top menu. The first box is 'SatpudaCore Medical Management – Windows 10 / 11'. Its Download button fetches SatpudaCoreInstaller.exe, about 2 MB. The page shows the current version number at the top. The installer asks GitHub for the newest release and installs that; if the line cannot answer in ten seconds it installs the version built into it (1.0.14) and the program updates itself later. There is nothing to choose.",
+    "mr": "दुकानाच्या PC वर Chrome किंवा Edge उघडा, satpudacore.in वर जा आणि वरच्या मेनूतलं Downloads दाबा. पहिला बॉक्स 'SatpudaCore Medical Management – Windows 10 / 11'. त्याचं Download बटण SatpudaCoreInstaller.exe उतरवतं, सुमारे 2 MB. पानाच्या वर चालू व्हर्जन नंबर दिसतो. इन्स्टॉलर GitHub ला ताजी रिलीज विचारतो आणि तीच बसवतो; लाइन दहा सेकंदांत उत्तर देऊ शकली नाही तर त्याच्यात बांधलेली व्हर्जन (1.0.14) बसवतो आणि प्रोग्रॅम नंतर स्वतः अपडेट होतो. निवडायचं काही नसतं.",
+    "hi": "दुकान के PC पर Chrome या Edge खोलें, satpudacore.in पर जाएँ और ऊपर के मेनू में Downloads पर क्लिक करें. पहला बॉक्स 'SatpudaCore Medical Management – Windows 10 / 11' है. उसका Download बटन SatpudaCoreInstaller.exe उतारता है, लगभग 2 MB. पेज के ऊपर मौजूदा वर्ज़न नंबर दिखता है. इंस्टॉलर GitHub से सबसे नई रिलीज़ पूछता है और वही लगाता है; अगर लाइन दस सेकंड में जवाब न दे तो उसमें बना हुआ वर्ज़न (1.0.14) लगाता है और प्रोग्राम बाद में खुद अपडेट हो जाता है. कुछ चुनना नहीं पड़ता."
    },
    "steps": [
     {
@@ -272,6 +282,11 @@
      "en": "The same page has the Android app (SatpudaCore-Android.apk) — download it on the owner's phone later, from the phone.",
      "mr": "त्याच पानावर Android अ‍ॅप (SatpudaCore-Android.apk) आहे — ते नंतर मालकाच्या फोनवर, फोनमधूनच उतरवा.",
      "hi": "उसी पेज पर Android ऐप (SatpudaCore-Android.apk) है — इसे बाद में मालिक के फोन पर, फोन से ही डाउनलोड कीजिए।"
+    },
+    {
+     "en": "Always download the installer fresh from the website, not from an old pen-drive copy: an old copy carries an old built-in version, and on a slow line that is what it installs.",
+     "mr": "इन्स्टॉलर नेहमी वेबसाइटवरून ताजा उतरवा, जुन्या पेन ड्राइव्हवरच्या प्रतीतून नाही: जुन्या प्रतीत जुनी व्हर्जन बांधलेली असते, आणि मंद लाइनवर तीच बसते.",
+     "hi": "इंस्टॉलर हमेशा वेबसाइट से ताज़ा डाउनलोड कीजिए, पुरानी पेन-ड्राइव कॉपी से नहीं: पुरानी कॉपी में पुराना वर्ज़न बना होता है, और धीमी लाइन पर वही लगता है."
     }
    ],
    "sell": {
@@ -448,6 +463,11 @@
      "en": "Finish → the program opens on the Home screen. A desktop shortcut 'Satpuda Core' is created; show the owner where it is.",
      "mr": "Finish → प्रोग्रॅम Home स्क्रीनवर उघडतो. डेस्कटॉपवर 'Satpuda Core' शॉर्टकट तयार होतो; मालकाला तो कुठे आहे ते दाखवा.",
      "hi": "Finish → प्रोग्राम Home स्क्रीन पर खुलता है. डेस्कटॉप पर 'Satpuda Core' शॉर्टकट बनता है; मालिक को दिखाएँ कि वह कहाँ है."
+    },
+    {
+     "en": "Check the version once: Settings → Updates shows 'Installed version'. It should be v1.0.14 or newer. An older number means the installer could not reach GitHub — press Check for Updates, then Install Update; the installer opens and brings the newest build, bills and settings stay.",
+     "mr": "व्हर्जन एकदा तपासा: Settings → Updates मध्ये 'Installed version' दिसतं. ती v1.0.14 किंवा नवी हवी. जुना नंबर म्हणजे इन्स्टॉलरला GitHub गाठता आलं नाही — Check for Updates, मग Install Update दाबा; इन्स्टॉलर उघडून ताजा build आणतो, बिलं आणि सेटिंग्ज तशाच राहतात.",
+     "hi": "वर्ज़न एक बार जाँचिए: Settings → Updates में 'Installed version' दिखता है. यह v1.0.14 या नया होना चाहिए. पुराना नंबर मतलब इंस्टॉलर GitHub तक नहीं पहुँच पाया — Check for Updates, फिर Install Update दबाइए; इंस्टॉलर खुलकर सबसे नया build लाता है, बिल और सेटिंग्स वैसी ही रहती हैं."
     },
     {
      "en": "Online shops appear in the office admin panel within a minute, marked as installed from the installer. If the office cannot see the shop, the PC had no internet at first start — start the program again with the net on.",
@@ -1062,9 +1082,9 @@
     "hi": "दुकान पर कुछ गड़बड़ हो जाए तो"
    },
    "what": {
-    "en": "Nine things that happen and what to do on the spot. Anything not here: photograph the screen and send it to the office; do not experiment on the shop's PC.",
-    "mr": "घडणाऱ्या नऊ गोष्टी आणि जागेवर काय करायचं. इथे नसलेलं काहीही: स्क्रीनचा फोटो काढून ऑफिसला पाठवा; दुकानाच्या PC वर प्रयोग करू नका.",
-    "hi": "नौ बातें जो हो सकती हैं और मौके पर क्या करना है। जो यहाँ न हो: स्क्रीन की फोटो लेकर ऑफिस को भेजिए; दुकान के PC पर एक्सपेरिमेंट मत कीजिए।"
+    "en": "Ten things that happen and what to do on the spot. Anything not here: photograph the screen and send it to the office; do not experiment on the shop's PC.",
+    "mr": "घडणाऱ्या दहा गोष्टी आणि जागेवर काय करायचं. इथे नसलेलं काहीही: स्क्रीनचा फोटो काढून ऑफिसला पाठवा; दुकानाच्या PC वर प्रयोग करू नका.",
+    "hi": "दस बातें जो हो सकती हैं और मौके पर क्या करना है। जो यहाँ न हो: स्क्रीन की फोटो लेकर ऑफिस को भेजिए; दुकान के PC पर एक्सपेरिमेंट मत कीजिए।"
    },
    "table": [
     [
@@ -1113,6 +1133,18 @@
       "en": "The PC had Satpuda Core before. Update or Repair; never Remove. If it is a different shop's old install, call the office.",
       "mr": "PC वर आधी Satpuda Core होतं. Update किंवा Repair; Remove कधीच नाही. ते दुसऱ्या दुकानाचं जुनं इन्स्टॉल असेल तर ऑफिसला फोन करा.",
       "hi": "PC पर पहले Satpuda Core था. Update या Repair करें; Remove कभी नहीं. अगर वह किसी दूसरी दुकान का पुराना इंस्टॉल है तो ऑफिस को फोन करें."
+     }
+    ],
+    [
+     {
+      "en": "Program shows an old version (for example 1.0.11)",
+      "mr": "प्रोग्रॅम जुनी व्हर्जन दाखवतो (उदा. 1.0.11)",
+      "hi": "प्रोग्राम पुराना वर्ज़न दिखाता है (जैसे 1.0.11)"
+     },
+     {
+      "en": "The installer could not reach GitHub while installing (slow line, blocked net) and used its built-in version. Settings → Updates → Check for Updates → Install Update, or run SatpudaCoreInstaller.exe again → Update. Nothing is lost.",
+      "mr": "इन्स्टॉल करताना इन्स्टॉलरला GitHub गाठता आलं नाही (मंद लाइन, अडवलेलं नेट) आणि त्याने बांधलेली व्हर्जन वापरली. Settings → Updates → Check for Updates → Install Update, किंवा SatpudaCoreInstaller.exe पुन्हा चालवून Update. काहीही जात नाही.",
+      "hi": "इंस्टॉल करते समय इंस्टॉलर GitHub तक नहीं पहुँच पाया (धीमी लाइन, रुका हुआ नेट) और उसने अपना बना हुआ वर्ज़न इस्तेमाल किया. Settings → Updates → Check for Updates → Install Update, या SatpudaCoreInstaller.exe दोबारा चलाकर Update. कुछ खोता नहीं."
      }
     ],
     [
