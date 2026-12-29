@@ -222,7 +222,16 @@ def render(lang, with_pitch, splits=None):
                          ("बिल इम्पोर्ट", "सप्लायरचं PDF, Excel किंवा फोटो खरेदी भरतं."),
                          ("फोन + वेब", "मालकाचा फोन आणि दुसरा काउंटर."),
                          ("जुना डेटा आत", "Micropro / PharmaZip / Medivision भरून मिळतं."),
-                         ("स्थानिक टीम", "सेटअप, प्रशिक्षण, अपडेट समाविष्ट.")]}}[lang]
+                         ("स्थानिक टीम", "सेटअप, प्रशिक्षण, अपडेट समाविष्ट.")]},
+         "hi": {"steps": "दुकान में कैसे इस्तेमाल होता है", "sell": "दुकानदारों को यह क्यों पसंद है",
+                "pitch": "काउंटर पर कैसे दिखाएँ", "toc": "विषय-सूची", "page": "पेज", "contd": "(आगे)",
+                "chips": ["PC ऐप", "ऑफलाइन चलता है", "रिटेल + होलसेल", "GST + ड्रग इंस्पेक्टर रिपोर्ट"],
+                "feat": [("AMC नहीं", "PC सॉफ्टवेयर की कीमत एक ही बार."),
+                         ("ऑफलाइन फर्स्ट", "बिलिंग नेट के लिए कभी नहीं रुकती."),
+                         ("बिल इम्पोर्ट", "सप्लायर का PDF, Excel या फोटो खरीदी भर देता है."),
+                         ("फोन + वेब", "मालिक का फोन और दूसरा काउंटर."),
+                         ("पुराना डेटा अंदर", "Micropro / PharmaZip / Medivision भरकर मिलता है."),
+                         ("लोकल टीम", "सेटअप, ट्रेनिंग, अपडेट शामिल.")]}}[lang]
     # A pages file may carry its own wording for the labels, chips and cover features.
     for k, v in (PAGES["meta"].get("labels") or {}).get(lang, {}).items():
         L[k] = v
@@ -296,7 +305,7 @@ if __name__ == "__main__":
     shop = "--shop" in sys.argv
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     ensure_letterhead()
-    for lang in ("en", "mr"):
+    for lang in ("en", "mr", "hi"):
         for pitch in ([True, False] if shop else [True]):
             name = f"{OUT_NAME}_{lang.upper()}{'' if pitch else '_SHOP'}"
             hp = os.path.join(ROOT, "out", name + ".html")
