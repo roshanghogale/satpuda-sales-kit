@@ -11,7 +11,18 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 # Own profile: with the default one, Edge hands the job to any Edge already running and never exits.
 EDGE_PROFILE = f"--user-data-dir={os.path.join(os.path.dirname(os.path.abspath(__file__)), '.edge-profile')}"
-PAGES = json.load(open(os.path.join(ROOT, "pages.json"), encoding="utf-8"))
+def _arg(name, default):
+    """--name value on the command line, else default."""
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return default
+
+
+PAGES_FILE = _arg("--pages", "pages.json")
+OUT_NAME = _arg("--name", "Satpuda_Core_PC_Guide")
+PAGES = json.load(open(os.path.join(ROOT, PAGES_FILE), encoding="utf-8"))
 LH_PDF = os.path.join(ROOT, "brand", "letterhead.pdf")
 LH_PNG = os.path.join(ROOT, "brand", "letterhead.png")
 
@@ -212,6 +223,9 @@ def render(lang, with_pitch, splits=None):
                          ("फोन + वेब", "मालकाचा फोन आणि दुसरा काउंटर."),
                          ("जुना डेटा आत", "Micropro / PharmaZip / Medivision भरून मिळतं."),
                          ("स्थानिक टीम", "सेटअप, प्रशिक्षण, अपडेट समाविष्ट.")]}}[lang]
+    # A pages file may carry its own wording for the labels, chips and cover features.
+    for k, v in (PAGES["meta"].get("labels") or {}).get(lang, {}).items():
+        L[k] = v
     meta = PAGES["meta"]
     out = [f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><style>{CSS}</style></head><body>"]
     # cover
@@ -284,7 +298,7 @@ if __name__ == "__main__":
     ensure_letterhead()
     for lang in ("en", "mr"):
         for pitch in ([True, False] if shop else [True]):
-            name = f"Satpuda_Core_PC_Guide_{lang.upper()}{'' if pitch else '_SHOP'}"
+            name = f"{OUT_NAME}_{lang.upper()}{'' if pitch else '_SHOP'}"
             hp = os.path.join(ROOT, "out", name + ".html")
             splits = find_splits(lang, pitch)
             if splits: print("  continued pages:", splits)
