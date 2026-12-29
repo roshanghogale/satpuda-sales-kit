@@ -16,9 +16,9 @@
    "hi": "मेडिकल दुकान के लिए बिलिंग, खरीद, स्टॉक, एक्सपायरी, उधारी, GST और ड्रग लाइसेंस की रिपोर्ट — एक ही PC पर, इंटरनेट हो या न हो. इस गाइड के हर पेज पर एक स्क्रीन वैसी दिखाई है जैसी दुकान को दिखती है, वह क्या करती है और काउंटर पर कैसे इस्तेमाल होती है."
   },
   "cover_tag": {
-   "en": "Satpuda Core Private Limited · Sales edition 2 · 27 December 2026",
-   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · विक्री प्रत २ · २७ डिसेंबर २०२६",
-   "hi": "Satpuda Core Private Limited · सेल्स एडिशन 2 · 27 December 2026"
+   "en": "Satpuda Core Private Limited · Sales edition 2 · 29 December 2026",
+   "mr": "सतपुडा कोअर प्रायव्हेट लिमिटेड · विक्री प्रत २ · २९ डिसेंबर २०२६",
+   "hi": "Satpuda Core Private Limited · सेल्स एडिशन 2 · 29 December 2026"
   },
   "footer": {
    "en": "Satpuda Core — PC app guide. Screens from a demo shop; all names and numbers are made up.",
@@ -1937,6 +1937,11 @@
      "en": "Store switch: one PC can hold more than one shop, each with its own data and settings.",
      "mr": "स्टोअर स्विच: एका PC वर एकापेक्षा जास्त दुकानं, प्रत्येकाचा डेटा आणि सेटिंग वेगळी.",
      "hi": "स्टोर स्विच: एक PC पर एक से ज़्यादा दुकानें रह सकती हैं, हर एक का अपना डेटा और सेटिंग."
+    },
+    {
+     "en": "Updates: Settings → Updates shows 'Installed version'; Check for Updates → Install Update runs the installer and keeps every bill and setting. The installer asks GitHub for the newest release; on a line that cannot answer in ten seconds it installs the version built into it (1.0.14) and updates itself later — so after any install check the version once.",
+     "mr": "अपडेट: Settings → Updates मध्ये 'Installed version' दिसतं; Check for Updates → Install Update इन्स्टॉलर चालवतं आणि प्रत्येक बिल, सेटिंग तशीच ठेवतं. इन्स्टॉलर GitHub ला ताजी रिलीज विचारतो; दहा सेकंदांत उत्तर न देणाऱ्या लाइनवर त्याच्यात बांधलेली व्हर्जन (1.0.14) बसवतो आणि नंतर स्वतः अपडेट होतो — म्हणून कुठल्याही इन्स्टॉलनंतर व्हर्जन एकदा तपासा.",
+     "hi": "अपडेट: Settings → Updates में 'Installed version' दिखता है; Check for Updates → Install Update इंस्टॉलर चलाता है और हर बिल, सेटिंग वैसी ही रखता है. इंस्टॉलर GitHub से सबसे नई रिलीज़ पूछता है; जो लाइन दस सेकंड में जवाब न दे, उस पर उसमें बना हुआ वर्ज़न (1.0.14) लगाता है और बाद में खुद अपडेट हो जाता है — इसलिए किसी भी इंस्टॉल के बाद वर्ज़न एक बार जाँचिए."
     }
    ],
    "sell": {
@@ -2073,9 +2078,9 @@
       "hi": "1. इंस्टॉल"
      },
      {
-      "en": "Run the installer, enter the shop name. The shop starts with a short trial period that the office extends on payment.",
-      "mr": "इन्स्टॉलर चालवा, दुकानाचं नाव टाका. थोड्या ट्रायल कालावधीने सुरुवात, पेमेंटनंतर ऑफिस वाढवतं.",
-      "hi": "Installer चलाएँ, दुकान का नाम डालें. दुकान थोड़े trial समय से शुरू होती है, जिसे पेमेंट पर office बढ़ाता है."
+      "en": "Run the installer, enter the shop name. The shop starts with a short trial period that the office extends on payment. Download the installer fresh from satpudacore.in; after Finish, Settings → Updates should show v1.0.14 or newer (a slow line gets the built-in version — Install Update brings the newest).",
+      "mr": "इन्स्टॉलर चालवा, दुकानाचं नाव टाका. थोड्या ट्रायल कालावधीने सुरुवात, पेमेंटनंतर ऑफिस वाढवतं. इन्स्टॉलर satpudacore.in वरून ताजा उतरवा; Finish नंतर Settings → Updates मध्ये v1.0.14 किंवा नवी दिसावी (मंद लाइनला बांधलेली व्हर्जन मिळते — Install Update ताजी आणतं).",
+      "hi": "Installer चलाएँ, दुकान का नाम डालें. दुकान थोड़े trial समय से शुरू होती है, जिसे पेमेंट पर office बढ़ाता है. इंस्टॉलर satpudacore.in से ताज़ा डाउनलोड कीजिए; Finish के बाद Settings → Updates में v1.0.14 या नया दिखना चाहिए (धीमी लाइन पर बना हुआ वर्ज़न लगता है — Install Update सबसे नया लाता है)."
      }
     ],
     [
